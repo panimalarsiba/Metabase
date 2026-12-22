@@ -1,0 +1,73 @@
+## Chapter 1: Start here - requires and start order
+
+Task: Open src/metabase/core/core.clj, list the requires, find print-setup-url.
+
+-- Requires of metabase.core.core (loaded in this order) --
+   [metabase.analytics-interface.core :as analytics]
+   [metabase.analytics.core :as analytics.core]
+   [metabase.api-routes.core :as api-routes]
+   [metabase.app-db.core :as mdb]
+   [metabase.classloader.core :as classloader]
+   [metabase.cloud-migration.core :as cloud-migration]
+   [metabase.config.core :as config]
+   [metabase.core.config-from-file :as config-from-file]
+   [metabase.core.init]
+   [metabase.core.perf :as perf]
+   [metabase.driver.mysql]
+   [metabase.driver.postgres]
+   [metabase.embedding.settings :as embed.settings]
+   [metabase.events.core :as events]
+   [metabase.global-system.system :as global-system]
+   [metabase.initialization-status.core :as init-status]
+   [metabase.llm.startup :as llm.startup]
+   [metabase.logger.core :as logger]
+   [metabase.mcp.http-handler :as mcp.http-handler]
+   [metabase.notification.core :as notification]
+   [metabase.oauth-server.api :as oauth-server.api]
+   [metabase.plugins.core :as plugins]
+   [metabase.premium-features.core :as premium-features :refer [defenterprise]]
+   [metabase.queue-listener.core :as queue-listener]
+   [metabase.sample-data.core :as sample-data]
+   [metabase.search.embeddings.startup :as embeddings.startup]
+   [metabase.server.core :as server]
+   [metabase.settings.core :as setting]
+   [metabase.setup.core :as setup]
+   [metabase.sso.auth-wrapper :as auth-wrapper]
+   [metabase.startup.core :as startup]
+   [metabase.system.core :as system]
+   [metabase.task.core :as task]
+   [metabase.tracing.core :as tracing]
+   [metabase.util :as u]
+   [metabase.util.log :as log]
+   [metabase.util.system-info :as u.system-info]
+   [metabase.warehouses.models.database :as database])
+
+-- print-setup-url --
+84:(defn- print-setup-url
+104:  (print-setup-url))
+(defn- print-setup-url
+  "Print the setup url during instance initialization."
+  []
+  (let [hostname  (or (config/config-str :mb-jetty-host) "localhost")
+        port      (config/config-int :mb-jetty-port)
+        site-url  (or (system/site-url)
+                      (str "http://"
+                           hostname
+                           (when-not (= 80 port) (str ":" port))))
+        setup-url (str site-url "/setup/")]
+    (log/info (u/format-color 'green
+                              (str "Please use the following URL to setup your Metabase installation:"
+                                   "\n\n"
+                                   setup-url
+                                   "\n\n")))))
+
+(defn- create-setup-token-and-log-setup-url!
+  "Create and set a new setup token and log it."
+  []
+  (setup/create-token!)   ; we need this here to create the initial token
+  (print-setup-url))
+
+;; Named here because no one module can see both sides of an edge: the web server's requests, for one, run queries on
+
+Answer: drivers (mysql, postgres) and the app database load first, then api-routes,
+then server. print-setup-url runs last, when the instance needs a first admin.

@@ -1,0 +1,35 @@
+## Chapter 2: The API - /api/dashboard request path
+
+Task: Pick /api/dashboard, find the owning namespace and the function that returns one dashboard.
+
+-- Route prefix in src/metabase/api_routes/routes.clj --
+226:   "/dashboard"            (+auth 'metabase.dashboards-rest.api)
+
+-- Owning namespace: metabase.dashboards-rest.api --
+432:(api.macros/defendpoint :get "/:id"
+                      :metabase/validate-defendpoint-has-response-schema]}
+(api.macros/defendpoint :get "/:id"
+  "Get Dashboard with ID."
+  [{:keys [id]} :- [:map {:closed true}
+                    [:id ms/IdOrEntityId]]
+   {dashboard-load-id :dashboard_load_id} :- [:map {:closed true}
+                                              [:dashboard_load_id {:optional true} [:maybe ms/NonBlankString]]]
+   _body]
+  (with-dashboard-load-id dashboard-load-id
+    (let [resolved-id (eid-translation/->id-or-404 :model/Dashboard id)
+          dashboard (get-dashboard resolved-id)]
+      (u/prog1 (first (revisions/with-last-edit-info [dashboard] :dashboard))
+        (events/publish-event! :event/dashboard-read {:object-id (:id dashboard) :user-id api/*current-user-id*})))))
+
+(api.macros/defendpoint :post "/:id/pdf" :- :any
+
+-- get-dashboard (one level down) --
+331:(defn- get-dashboard*
+369:(defn- get-dashboard
+(defn- get-dashboard
+  "Get Dashboard with ID.
+
+  Memoized per `*dashboard-load-key*` with a TTL of 10 seconds."
+  [id]
+  ((get-dashboard-fn *dashboard-load-key*) id))
+

@@ -1,0 +1,39 @@
+## Chapter 6: App database and models - Collection table and read check
+
+Task: Find the Collection model table name and where collection permissions are checked.
+
+-- Table name for :model/Collection --
+306:(methodical/defmethod t2/table-name :model/Collection [_model] :collection)
+1470:                    :from   [[(t2/table-name :model/Collection) :col]]
+1476:                                                                           (t2/table-name :model/Collection)
+
+-- GET /api/collection/:id uses api/read-check before returning --
+600:(api.macros/defendpoint :get "/:id" :- ::Collection
+601-  "Fetch a specific Collection with standard details added"
+602-  {:scope api-scope/data-app}
+603-  [{:keys [id]} :- [:map {:closed true}
+604-                    [:id ms/IdOrEntityId]]]
+605-  (let [resolved-id (eid-translation/->id-or-404 :model/Collection id)]
+606-    (collection-detail (api/read-check :model/Collection resolved-id))))
+607-
+
+-- read-check helper (src/metabase/api/common.clj) --
+388:(defn read-check
+410:(defn read-check-named
+(defn read-check
+  "Check whether we can read an existing `obj`, or `entity` with `id`. If the object doesn't exist, throw a 404; if we
+  don't have proper permissions, throw a 403. This will fetch the object if it was not already fetched, hydrates its
+  `:can_read`, and returns `obj` if the check is successful."
+  ([obj]
+   (check-404 obj)
+   (try
+     (check-403 (mi/can-read? (t2/hydrate obj :can_read)))
+     (catch clojure.lang.ExceptionInfo e
+       (log/errorf "Read permissions failure: %s" (ex-message e))
+       (events/publish-event! :event/read-permission-failure {:user-id    *current-user-id*
+                                                              :object     obj
+                                                              :has-access false})
+       (throw e)))
+   obj)
+
+  ([entity id]

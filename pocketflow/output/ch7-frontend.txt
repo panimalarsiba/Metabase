@@ -1,0 +1,74 @@
+## Chapter 7: Frontend - dashboard route to component and Redux slice
+
+Task: Find the dashboard route, its component folder, and the Redux slice.
+
+-- frontend/src/metabase/dashboard/routes.ts --
+import { lazyModalRoute } from "metabase/common/components/ModalRoute";
+import type { RouteObject } from "metabase/router";
+
+/**
+ * The dashboard, in its own chunk. Its three modal children defer separately, so
+ * opening one does not depend on the page chunk having arrived.
+ */
+export const dashboardApp = () =>
+  import(
+    /* webpackChunkName: "dashboard" */ "metabase/dashboard/containers/DashboardApp/DashboardApp"
+  ).then(({ DashboardApp }) => ({ Component: DashboardApp }));
+
+export const dashboardMoveModal = () =>
+  import(
+    /* webpackChunkName: "dashboard-move-modal" */ "metabase/dashboard/components/DashboardMoveModal"
+  ).then(({ DashboardMoveModalConnected }) => DashboardMoveModalConnected);
+
+export const dashboardCopyModal = () =>
+  import(
+    /* webpackChunkName: "dashboard-copy-modal" */ "metabase/dashboard/components/DashboardCopyModal"
+  ).then(({ DashboardCopyModalConnected }) => DashboardCopyModalConnected);
+
+export const dashboardArchiveModal = () =>
+  import(
+    /* webpackChunkName: "dashboard-archive-modal" */ "metabase/dashboard/containers/ArchiveDashboardModal"
+  ).then(
+    ({ ArchiveDashboardModalConnected }) => ArchiveDashboardModalConnected,
+  );
+
+export const getDashboardRoute = (): RouteObject => ({
+  path: "dashboard/:slug",
+  lazy: dashboardApp,
+  children: [
+    lazyModalRoute("move", dashboardMoveModal),
+    lazyModalRoute("copy", dashboardCopyModal),
+    lazyModalRoute("archive", dashboardArchiveModal),
+  ],
+});
+
+-- Route mounted in routes.tsx --
+364:              getDashboardRoute(),
+
+-- Dashboard Redux slice: frontend/src/metabase/dashboard/reducers.ts --
+267:const combinedDashboardReducer = combineReducers({
+268-  dashboardId,
+269-  missingActionParameters,
+270-  autoApplyFilters,
+271-  slowCards,
+272-  isNavigatingBackToDashboard,
+273-  prefetchedDashboard,
+274-  isAddParameterPopoverOpen,
+275-  editingDashboard,
+276-  loadingControls,
+277-  sidebar,
+278-  timelineEvents,
+279-  parameterValues,
+280-  dashboards,
+281-  loadingDashCards,
+282-  dashcards,
+283-  dashcardData,
+284-  linkTargets,
+285-  draftParameterValues,
+286-  // Combined reducer needs to init state for every slice
+287-  selectedTabId: (state = INITIAL_DASHBOARD_STATE.selectedTabId) => state,
+288-  tabDeletions: (state = INITIAL_DASHBOARD_STATE.tabDeletions) => state,
+289-});
+
+-- Slice mounted as 'dashboard' in the store --
+6:import { dashboardReducers as dashboard } from "metabase/dashboard/reducers";

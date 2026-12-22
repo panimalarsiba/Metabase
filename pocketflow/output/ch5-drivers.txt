@@ -1,0 +1,19 @@
+## Chapter 5: Drivers - the Snowflake driver contract
+
+Task: Find register!, the parent declaration, and three multimethods implemented.
+
+-- register! and parent --
+52:(driver/register! :snowflake, :parent #{:sql-jdbc ::sql-jdbc.legacy/use-legacy-classes-for-read-and-set})
+(driver/register! :snowflake, :parent #{:sql-jdbc ::sql-jdbc.legacy/use-legacy-classes-for-read-and-set})
+
+-- First three multimethods implemented --
+57:(defmethod driver/host-carrying-parameters :snowflake
+61:(defmethod driver/non-host-parameters :snowflake
+66:(defmethod driver/disallowed-connection-parameters :snowflake
+
+-- Count of multimethods in the file --
+115
+
+Answer: the driver registers as :snowflake with parent :sql-jdbc (plus the legacy helper),
+and implements driver multimethods such as host-carrying-parameters, non-host-parameters,
+and disallowed-connection-parameters.

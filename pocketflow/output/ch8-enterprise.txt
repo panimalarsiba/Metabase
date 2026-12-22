@@ -1,0 +1,28 @@
+## Chapter 8: Enterprise - sandbox hook and its implementation
+
+Task: Find the defenterprise hook in open-source code and its enterprise implementation.
+
+-- OSS hook: src/metabase/query_processor/middleware/enterprise.clj --
+26:(defenterprise apply-sandboxing
+(defenterprise apply-sandboxing
+  "Pre-processing middleware. Replaces source tables a User was querying against with source queries that (presumably)
+  restrict the rows returned, based on presence of sandboxes."
+  metabase-enterprise.sandbox.query-processor.middleware.sandboxing
+  [query]
+  query)
+
+
+-- Enterprise implementation --
+534:(defenterprise apply-sandboxing
+(defenterprise apply-sandboxing
+  "Pre-processing middleware. Replaces source tables a User was querying against with source queries that (presumably)
+  restrict the rows returned, based on presence of sandboxes."
+  ;; run this even when the `:sandboxes` feature is not enabled, so that we can assert that it *is* enabled if
+  ;; sandboxing is configured. (Throwing here is better than silently ignoring the configured sandbox.)
+  :feature :none
+  [query]
+  (apply-sandboxing* query))
+
+;;;; Post-processing
+
+(mu/defn- merge-metadata :- [:map

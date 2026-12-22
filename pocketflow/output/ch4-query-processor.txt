@@ -1,0 +1,69 @@
+## Chapter 4: Query Processor - preprocess middleware order
+
+Task: Write down the middleware order from preprocess.clj; explain middleware/add_timezone_info.clj.
+
+-- Preprocess middleware, top to bottom (src/metabase/query_processor/preprocess.clj) --
+  [#'normalize/normalize-preprocessing-middleware
+   #'qp.perms.preprocess/remove-internal-keys
+   #'qp.perms.preprocess/record-referenced-card-ids
+   #'qp.constraints/maybe-add-default-userland-constraints
+   #'validate/validate-query
+   #'prefetch-metadata/prefetch-metadata
+   #'fetch-source-query/resolve-source-cards
+   #'drop-fields-in-summaries/drop-fields-in-summaries
+   #'expand-aggregations/expand-aggregations
+   #'metrics/adjust
+   #'measures/adjust
+   #'expand-macros/expand-macros
+   #'nest-for-pivot/nest-for-pivot
+   #'qp.resolve-referenced/resolve-referenced-card-resources
+   #'parameters/substitute-parameters
+   #'qp.resolve-source-table/resolve-source-tables
+   #'qp.auto-bucket-datetimes/auto-bucket-datetimes
+   #'reconcile-bucketing/reconcile-breakout-and-order-by-bucketing
+   #'qp.middleware.enterprise/apply-impersonation
+   #'qp.middleware.enterprise/attach-destination-db-middleware
+   ;; run before `apply-sandboxing` so its `::original-metadata` snapshot sees the outer stage's `:fields`
+   ;; and picks up model-level column overrides (display_name, semantic_type). #79060
+   #'qp.add-implicit-clauses/add-implicit-clauses
+   #'qp.middleware.enterprise/apply-sandboxing
+   #'qp.add-implicit-clauses/add-implicit-clauses ; #61398
+   ;; this needs to be done twice, once before adding remaps (since we want to add remaps inside joins) and then again
+   ;; after adding any implicit joins. Implicit joins do not need to get remaps since we only use them for fetching
+   ;; specific columns.
+   #'resolve-joins/resolve-joins
+   #'qp.add-remaps/add-remapped-columns
+   #'qp.resolve-fields/resolve-fields
+   #'binning/update-binning-strategy
+   #'desugar/desugar
+   #'qp.add-default-temporal-unit/add-default-temporal-unit
+   #'qp.add-implicit-joins/add-implicit-joins
+   #'resolve-joins/resolve-joins
+   ;; rerun add-implicit-clauseds to add implicit fields clauses to implicit joins #67002
+   #'qp.add-implicit-clauses/add-implicit-clauses
+   #'fix-bad-field-id-refs/fix-bad-field-id-refs
+   #'qp.remove-inactive-field-refs/remove-inactive-field-refs
+   ;; yes, this is called a second time, because we need to handle any joins that got added
+   #'qp.middleware.enterprise/apply-sandboxing
+   #'qp.persistence/substitute-persisted-query
+   #'qp.cumulative-aggregations/rewrite-cumulative-aggregations
+   #'qp.wrap-value-literals/wrap-value-literals
+   #'auto-parse-filter-values/auto-parse-filter-values
+   #'validate-temporal-bucketing/validate-temporal-bucketing
+   #'optimize-temporal-clauses/optimize-temporal-clauses
+   #'limit/add-default-limit
+   #'qp.middleware.enterprise/apply-download-limit
+   #'qp.middleware.enterprise/apply-workspace-remapping
+   #'check-features/check-features])
+
+-- middleware/add_timezone_info.clj --
+1:(ns metabase.query-processor.middleware.add-timezone-info
+20:(defn add-timezone-info
+24:  (fn add-timezone-info-rff* [metadata]
+(defn add-timezone-info
+  "Add `:results_timezone` and `:requested_timezone` info to query results. When the requested timezone is another name
+  for the timezone the query ran in, `:results_timezone` uses the requested name."
+  [_query rff]
+
+Answer: add-timezone-info adds :results_timezone and :requested_timezone to the result
+metadata, so the browser shows dates in the zone the query ran in (or the requested zone).

@@ -1,0 +1,46 @@
+## Chapter 3: MBQL library - one saved query in the tests
+
+Task: Find one MBQL query in test/metabase/lib/, name source table, aggregation, breakout, and the filter function.
+
+-- Example from test/metabase/lib/aggregation_test.cljc (lines 1011-1032) --
+    (let [mp    meta/metadata-provider
+          query (lib/query
+                 mp
+                 {:lib/type :mbql/query
+                  :database (meta/id)
+                  :stages   [{:lib/type     :mbql.stage/mbql
+                              :source-table (meta/id :orders)
+                              :aggregation  [[:count {}]]
+                              :breakout     [[:field
+                                              {:binning {:strategy :num-bins, :num-bins 10}}
+                                              (meta/id :orders :quantity)]
+                                             [:field
+                                              {:binning {:strategy :num-bins, :num-bins 50}}
+                                              (meta/id :orders :quantity)]]}
+                             {:lib/type    :mbql.stage/mbql
+                              :aggregation [[:min
+                                             {}
+                                             [:field
+                                              {:base-type :type/Integer}
+                                              "QUANTITY"]]
+                                            [:max
+                                             {}
+
+-- Parts of that query --
+source table :orders
+aggregation  [:count {}]
+breakout     [:field ...] on orders.quantity, with binning
+
+-- Library function that adds a filter safely: metabase.lib.filter/filter --
+457:(mu/defn filter :- :metabase.lib.schema/query
+478:(mu/defn filters :- [:maybe [:ref ::lib.schema/filters]]
+513:(mu/defn filterable-columns :- [:maybe [:sequential [:ref ::lib.schema.metadata/column]]]
+558:(mu/defn filter-clause :- ::lib.schema.expression/boolean
+578:(mu/defn filter-parts :- ::filter-parts
+(mu/defn filter :- :metabase.lib.schema/query
+  "Sets `boolean-expression` as a filter on `query`. Ignores duplicate filters (ignoring :lib/uuid)."
+  ([query :- :metabase.lib.schema/query
+    boolean-expression :- ::lib.common/op-arg]
+   (metabase.lib.filter/filter query nil boolean-expression))
+
+  ([query :- :metabase.lib.schema/query

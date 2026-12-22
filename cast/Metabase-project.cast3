@@ -1,0 +1,4 @@
+{"version": 2, "width": 111, "height": 51, "timestamp": 1797952535, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[0.415176, "o", "\u001b]666;vte.shell.postexec=0\u001b\\"]
+[0.418125, "o", "\u001b]7;file://pani-malar-siba-HP-Laptop-15-fd0xxx/home/pani-malar-siba\u001b\\\u001b]0;pani-malar-siba@pani-malar-siba-HP-Laptop-15-fd0xxx:~\u001b\\\u001b]666;vte.shell.precmd!\u001b\\"]
+[0.418867, "o", "\u001b[?2004h\u001b]0;pani-malar-siba@pani-malar-siba-HP-Laptop-15-fd0xxx: ~\u0007\u001b[01;32mpani-malar-siba@pani-malar-siba-HP-Laptop-15-fd0xxx\u001b[00m:\u001b[01;34m~\u001b[00m$ "]
