@@ -1,0 +1,15 @@
+import { type MantineThemeOverride, Text } from "@mantine/core";
+
+import TextStyles from "./Text.module.css";
+
+export const textOverrides: MantineThemeOverride["components"] = {
+  Text: Text.extend({
+    defaultProps: {
+      size: "md",
+      component: "div",
+    },
+    classNames: {
+      root: TextStyles.root,
+    },
+  }),
+};
