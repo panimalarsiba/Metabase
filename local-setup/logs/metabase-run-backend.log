@@ -1,0 +1,934 @@
+2026-12-22 21:21:05,466 INFO metabase.util :: Maximum memory available to JVM: 2.0 GB 
+2026-12-22 21:21:08,914 WARN app-db.env :: [31mWARNING: Using Metabase with an H2 application database is not recommended for production deployments. For production deployments, we highly recommend using Postgres, MySQL, or MariaDB instead. If you decide to continue to use H2, please be sure to back up the database file regularly. For more information, see https://www.metabase.com/docs/latest/installation-and-operation/migrating-from-h2[0m 
+2026-12-22 21:21:11,206 INFO util.encryption :: Saved credentials encryption is DISABLED for this Metabase instance. 🔓 
+ For more information, see https://www.metabase.com/docs/latest/databases/encrypting-details-at-rest 
+Reflection warning, clojurewerkz/quartzite/triggers.clj:85:6 - call to method forJob on org.quartz.TriggerBuilder can't be resolved (argument types: unknown).
+Reflection warning, clojurewerkz/quartzite/scheduler.clj:254:3 - call to method checkExists on org.quartz.Scheduler can't be resolved (argument types: unknown).
+2026-12-22 21:21:33,097 WARN models.session :: MB_SESSION_SECRET_KEY is not set; session keys are stored without a signature. Anyone with access to the application database can forge a session and impersonate any user. Set it to a random string of at least 16 characters to prevent this. Setting or changing it logs out all active sessions. 
+2026-12-22 21:21:52,680 INFO driver.impl :: [34mRegistered abstract driver :sql[0m  🚚 
+2026-12-22 21:22:09,786 INFO driver.impl :: [34mRegistered abstract driver :sql-jdbc[0m (parents: [:sql]) 🚚 
+2026-12-22 21:22:11,052 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.ai-tracing.api :get "/:session-id" route param :session-id, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:13,602 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.xrays.api.automagic-dashboards :get "/:entity/:entity-id-or-query/cell/:cell-query" route param :cell-query, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:13,614 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.xrays.api.automagic-dashboards :get "/:entity/:entity-id-or-query/cell/:cell-query/rule/:prefix/:dashboard-template" route param :cell-query, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:13,636 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.xrays.api.automagic-dashboards :get "/:entity/:entity-id-or-query/cell/:cell-query/compare/:comparison-entity/:comparison-entity-id-or-query" route param :cell-query, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:13,645 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.xrays.api.automagic-dashboards :get "/:entity/:entity-id-or-query/cell/:cell-query/rule/:prefix/:dashboard-template/compare/:comparison-entity/:comparison-entity-id-or-query" route param :cell-query, add an :api/regex key to its schema or explicitly specify route regexes. 
+Reflection warning, stencil/loader.clj:21:3 - call to java.lang.Exception ctor can't be resolved.
+2026-12-22 21:22:21,451 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.embedding-rest.api.preview-embed :get "/card/:token/params/:param-key/values" route param :token, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:21,452 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.embedding-rest.api.preview-embed :get "/card/:token/params/:param-key/values" route param :param-key, add an :api/regex key to its schema or explicitly specify route regexes. 
+Reflection warning, oidc_provider/token_endpoint.clj:75:34 - call to method decode on java.util.Base64$Decoder can't be resolved (argument types: java.lang.Object).
+Reflection warning, oidc_provider/token_endpoint.clj:75:25 - call to java.lang.String ctor can't be resolved.
+2026-12-22 21:22:24,577 WARN api.macros :: Warning: no regex explicitly specified or inferred for metabase.metabot.api.metabot :get "/:id/prompt-suggestions" route param :id, add an :api/regex key to its schema or explicitly specify route regexes. 
+2026-12-22 21:22:29,834 INFO driver.impl :: [34mRegistered abstract driver :metabase.driver.sql.query-processor.like-escape-char-built-in/like-escape-char-built-in[0m  🚚 
+2026-12-22 21:22:29,842 INFO driver.impl :: [34mRegistered driver :mysql[0m (parents: [:sql-jdbc :metabase.driver.sql.query-processor.like-escape-char-built-in/like-escape-char-built-in]) 🚚 
+2026-12-22 21:22:30,112 INFO driver.impl :: [34mRegistered driver :postgres[0m (parents: [:sql-jdbc :metabase.driver.sql.query-processor.like-escape-char-built-in/like-escape-char-built-in]) 🚚 
+2026-12-22 21:22:30,438 INFO driver.impl :: [34mRegistered driver :sqlite[0m (parents: [:sql-jdbc]) 🚚 
+2026-12-22 21:22:32,465 INFO core.core :: 
+Metabase vLOCAL_DEV (06d1ba2ae111e66253209c01c244d6379acfc6dcb1911fa9ab6012cec9ce52e5) 
+
+Copyright © 2026 Metabase, Inc. 
+
+Metabase Enterprise Edition extensions are NOT PRESENT. 
+2026-12-22 21:22:32,494 INFO core.core :: Starting Metabase in STANDALONE mode 
+2026-12-22 21:22:32,668 INFO server.instance :: Launching Embedded Jetty Webserver with config: {:port 3000, :stop-timeout 5000, :send-server-version? false} 
+2026-12-22 21:22:32,702 INFO core.core :: Starting Metabase version vLOCAL_DEV (06d1ba2ae111e66253209c01c244d6379acfc6dcb1911fa9ab6012cec9ce52e5) ... 
+2026-12-22 21:22:32,704 INFO core.core :: System info:
+ {"file.encoding" "UTF-8", "java.runtime.name" "OpenJDK Runtime Environment", "java.runtime.version" "25.0.5.1+2-1-26.04.1-Ubuntu", "java.vendor" "Ubuntu", "java.vendor.url" "https://ubuntu.com/", "java.version" "25.0.5.1", "java.vm.name" "OpenJDK 64-Bit Server VM", "java.vm.version" "25.0.5.1+2-1-26.04.1-Ubuntu", "jvm.available-processors" 12, "jvm.max-memory" "2.0 GB", "os.name" "Linux", "os.version" "7.0.0-48-generic", "system.total-memory" "6.9 GB", "user.language" "en", "user.timezone" "Asia/Kolkata"} 
+2026-12-22 21:22:32,708 INFO core.core :: Setting up prometheus metrics 
+2026-12-22 21:22:32,712 INFO analytics.prometheus :: Running prometheus metrics without a webserver 
+2026-12-22 21:22:32,715 INFO analytics.prometheus :: Starting prometheus metrics collector 
+2026-12-22 21:22:32,745 INFO analytics.prometheus :: Installing real prometheus reporter 
+2026-12-22 21:22:32,747 INFO tracing.core :: OpenTelemetry tracing is disabled (MB_TRACING_ENABLED=false) 
+2026-12-22 21:22:32,749 INFO plugins.impl :: Loading plugins in /home/pani-malar-siba/metabase/plugins... 
+2026-12-22 21:22:32,813 INFO core.core :: Setting up and migrating Metabase DB. Please sit tight, this may take a minute... 
+2026-12-22 21:22:32,830 INFO app-db.setup :: [36mVerifying h2 Database Connection ...[0m 
+2026-12-22 21:22:32,852 INFO app-db.setup :: Successfully verified H2 2.1.214 (2022-06-13) application database connection. ✅ 
+2026-12-22 21:22:32,855 INFO app-db.setup :: [36mChecking if a database downgrade is required...[0m 
+2026-12-22 21:22:33,106 INFO liquibase.database :: Set default schema name to PUBLIC 
+2026-12-22 21:22:33,140 INFO liquibase.changelog :: Reading resource: migrations/001_update_migrations.yaml 
+2026-12-22 21:22:33,477 INFO liquibase.changelog :: Reading resource: migrations/056_update_migrations.yaml 
+2026-12-22 21:22:33,491 INFO liquibase.changelog :: Reading resource: migrations/057_update_migrations.yaml 
+2026-12-22 21:22:33,529 INFO liquibase.changelog :: Reading resource: migrations/058_update_migrations.yaml 
+2026-12-22 21:22:33,546 INFO liquibase.changelog :: Reading resource: migrations/059_update_migrations.yaml 
+2026-12-22 21:22:33,596 INFO liquibase.changelog :: Reading resource: migrations/060/20260209_workspace_input_reshape.yaml 
+2026-12-22 21:22:33,603 INFO liquibase.changelog :: Reading resource: migrations/060/20260213_dimension_columns.yaml 
+2026-12-22 21:22:33,606 INFO liquibase.changelog :: Reading resource: migrations/060/20260216_analytics_views.yaml 
+2026-12-22 21:22:33,610 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_metabot_slack.yaml 
+2026-12-22 21:22:33,613 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_transform_source_tables.yaml 
+2026-12-22 21:22:33,615 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_table_transform_target.yaml 
+2026-12-22 21:22:33,617 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_workspace_api_key_cleanup.yaml 
+2026-12-22 21:22:33,619 INFO liquibase.changelog :: Reading resource: migrations/060/20260310_source_replacement_run.yaml 
+2026-12-22 21:22:33,622 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_delete_orphaned_v59_changesets.yaml 
+2026-12-22 21:22:33,624 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_oauth_server_tables.yaml 
+2026-12-22 21:22:33,627 INFO liquibase.changelog :: Reading resource: migrations/060/20260401_metabot_message_ai_proxied.yaml 
+2026-12-22 21:22:33,628 INFO liquibase.changelog :: Reading resource: migrations/060/20260402_dependency_status.yaml 
+2026-12-22 21:22:33,634 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log.yaml 
+2026-12-22 21:22:33,637 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log_ai_proxied.yaml 
+2026-12-22 21:22:33,638 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_transform_run_metered_as.yaml 
+2026-12-22 21:22:33,639 INFO liquibase.changelog :: Reading resource: migrations/060/20260501_metabot_source_feedback.yaml 
+2026-12-22 21:22:33,641 INFO liquibase.changelog :: Reading resource: migrations/060/20260522_transform_source_database_id_nullable.yaml 
+2026-12-22 21:22:33,643 INFO liquibase.changelog :: Reading resource: migrations/060/20260616_query_cache_refresh_lease.yaml 
+2026-12-22 21:22:33,644 INFO liquibase.changelog :: Reading resource: migrations/061/20260324_ai_controls.yaml 
+2026-12-22 21:22:33,645 INFO liquibase.changelog :: Reading resource: migrations/061/20260326_enhanced_usage_analytics.yaml 
+2026-12-22 21:22:33,650 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_ai_usage_log.yaml 
+2026-12-22 21:22:33,654 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_table_transform_target_fk.yaml 
+2026-12-22 21:22:33,658 INFO liquibase.changelog :: Reading resource: migrations/061/20260331_metabot_conversation_ip_address.yaml 
+2026-12-22 21:22:33,659 INFO liquibase.changelog :: Reading resource: migrations/061/20260401_metabot_analytics_views.yaml 
+2026-12-22 21:22:33,660 INFO liquibase.changelog :: Reading resource: migrations/061/20260408_embedding_theme.yaml 
+2026-12-22 21:22:33,662 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_created_at_index.yaml 
+2026-12-22 21:22:33,663 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_slack_metadata.yaml 
+2026-12-22 21:22:33,665 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_interestingness.yaml 
+2026-12-22 21:22:33,667 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_metabot_feedback.yaml 
+2026-12-22 21:22:33,668 INFO liquibase.changelog :: Reading resource: migrations/061/20260419_ai_usage_log_cache_tokens.yaml 
+2026-12-22 21:22:33,669 INFO liquibase.changelog :: Reading resource: migrations/061/20260420_metabot_conversation_embed_url.yaml 
+2026-12-22 21:22:33,670 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_ai_usage_log_conversation_id_index.yaml 
+2026-12-22 21:22:33,670 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_external_id.yaml 
+2026-12-22 21:22:33,672 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_user_conversation_index.yaml 
+2026-12-22 21:22:33,674 INFO liquibase.changelog :: Reading resource: migrations/061/20260422_drop_workspace_tables.yaml 
+2026-12-22 21:22:33,681 INFO liquibase.changelog :: Reading resource: migrations/061/20260423_data_complexity_score.yaml 
+2026-12-22 21:22:33,684 INFO liquibase.changelog :: Reading resource: migrations/061/20260424_metabot_feedback_multi_submitter.yaml 
+2026-12-22 21:22:33,688 INFO liquibase.changelog :: Reading resource: migrations/061/20260430_ai_usage_log_created_at_index.yaml 
+2026-12-22 21:22:33,689 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_metabot_conversation_pii_compliance.yaml 
+2026-12-22 21:22:33,691 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_transform_job_active.yaml 
+2026-12-22 21:22:33,692 INFO liquibase.changelog :: Reading resource: migrations/061/20260508_metabot_message_finished_error.yaml 
+2026-12-22 21:22:33,693 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_ai_usage_log_view_v3.yaml 
+2026-12-22 21:22:33,694 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_metabot_message_conversation_delete_cascade.yaml 
+2026-12-22 21:22:33,695 INFO liquibase.changelog :: Reading resource: migrations/061/20260512_metabot_message_view_v3_id_tiebreak.yaml 
+2026-12-22 21:22:33,696 INFO liquibase.changelog :: Reading resource: migrations/061/20260513_data_complexity_score_source.yaml 
+2026-12-22 21:22:33,697 INFO liquibase.changelog :: Reading resource: migrations/061/20260515_metabot_used_table.yaml 
+2026-12-22 21:22:33,699 INFO liquibase.changelog :: Reading resource: migrations/062/20260409_custom_viz_plugin.yaml 
+2026-12-22 21:22:33,701 INFO liquibase.changelog :: Reading resource: migrations/062/20260421_workspaces.yaml 
+2026-12-22 21:22:33,704 INFO liquibase.changelog :: Reading resource: migrations/062/20260424_mcp_query_handle.yaml 
+2026-12-22 21:22:33,705 INFO liquibase.changelog :: Reading resource: migrations/062/20260428_mcp_ui_query_handle_prompt.yaml 
+2026-12-22 21:22:33,706 INFO liquibase.changelog :: Reading resource: migrations/062/20260504_admin_details.yaml 
+2026-12-22 21:22:33,707 INFO liquibase.changelog :: Reading resource: migrations/062/20260506_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:33,709 INFO liquibase.changelog :: Reading resource: migrations/062/20260508_ghy_3388_heal_effective_type.yaml 
+2026-12-22 21:22:33,710 INFO liquibase.changelog :: Reading resource: migrations/062/20260513_legacy_library_root_entity_ids.yaml 
+2026-12-22 21:22:33,712 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_add_is_stub_to_metabase_database.yaml 
+2026-12-22 21:22:33,713 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_mcp_query_handle_session_id_length.yaml 
+2026-12-22 21:22:33,714 INFO liquibase.changelog :: Reading resource: migrations/062/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:33,717 INFO liquibase.changelog :: Reading resource: migrations/062/20260606_task_run_notification_id.yaml 
+2026-12-22 21:22:33,719 INFO liquibase.changelog :: Reading resource: migrations/062/20260707_collapse_uniform_table_permissions.yaml 
+2026-12-22 21:22:33,720 INFO liquibase.changelog :: Reading resource: migrations/063/20260521_health_inspector_runs.yaml 
+2026-12-22 21:22:33,721 INFO liquibase.changelog :: Reading resource: migrations/063/20260525_remove_slack_metabot.yaml 
+2026-12-22 21:22:33,723 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_ghy_3725_remote_sync_object_file_path.yaml 
+2026-12-22 21:22:33,724 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:33,725 INFO liquibase.changelog :: Reading resource: migrations/063/20260602_migrate_legacy_druid_driver.yaml 
+2026-12-22 21:22:33,726 INFO liquibase.changelog :: Reading resource: migrations/063/20260603_transform_run_heartbeat.yaml 
+2026-12-22 21:22:33,728 INFO liquibase.changelog :: Reading resource: migrations/063/20260604_curated_search_entries.yaml 
+2026-12-22 21:22:33,729 INFO liquibase.changelog :: Reading resource: migrations/063/20260608_sqlite_sample_database_downgrade.yaml 
+2026-12-22 21:22:33,731 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_remove_workspaces_permission.yaml 
+2026-12-22 21:22:33,732 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_table_curation_column_defaults.yaml 
+2026-12-22 21:22:33,733 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_composite_rollups.yaml 
+2026-12-22 21:22:33,734 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_rollups.yaml 
+2026-12-22 21:22:33,736 INFO liquibase.changelog :: Reading resource: migrations/063/20260612_uxw_4422_sso_relay_state.yaml 
+2026-12-22 21:22:33,738 INFO liquibase.changelog :: Reading resource: migrations/063/20260616_transform_run_job_run_id.yaml 
+2026-12-22 21:22:33,739 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3747_remote_sync_task_outcome.yaml 
+2026-12-22 21:22:33,741 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3933_remote_sync_object_content_hash.yaml 
+2026-12-22 21:22:33,742 INFO liquibase.changelog :: Reading resource: migrations/063/20260623_osi_ai_context.yaml 
+2026-12-22 21:22:33,744 INFO liquibase.changelog :: Reading resource: migrations/063/20260624_gdgt_2553_transform_table_dependencies.yaml 
+2026-12-22 21:22:33,745 INFO liquibase.changelog :: Reading resource: migrations/063/20260706_comment_reaction_emoji_collation.yaml 
+2026-12-22 21:22:33,747 INFO liquibase.changelog :: Reading resource: migrations/063/20260710_auth_identity_confirmed_at.yaml 
+2026-12-22 21:22:33,749 INFO liquibase.changelog :: Reading resource: migrations/063/20260714_field_fk_target_field_id_fk.yaml 
+2026-12-22 21:22:33,752 INFO liquibase.changelog :: Reading resource: migrations/063/20260717_delete_destination_db_permissions.yaml 
+2026-12-22 21:22:33,753 INFO liquibase.changelog :: Reading resource: migrations/063/20261014_custom_viz_plugin_resolve_pending.yaml 
+2026-12-22 21:22:33,754 INFO liquibase.changelog :: Reading resource: migrations/064/20260428_explorations.yaml 
+2026-12-22 21:22:33,766 INFO liquibase.changelog :: Reading resource: migrations/064/20260519_exploration_bookmark.yaml 
+2026-12-22 21:22:33,768 INFO liquibase.changelog :: Reading resource: migrations/064/20260610_metabot_message_data_version.yaml 
+2026-12-22 21:22:33,770 INFO liquibase.changelog :: Reading resource: migrations/064/20260615_metabase_table_indexes.yaml 
+2026-12-22 21:22:33,771 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics.yaml 
+2026-12-22 21:22:33,773 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics_view.yaml 
+2026-12-22 21:22:33,775 INFO liquibase.changelog :: Reading resource: migrations/064/20260624_persistent_queue.yaml 
+2026-12-22 21:22:33,776 INFO liquibase.changelog :: Reading resource: migrations/064/20260703_transform_dag_run.yaml 
+2026-12-22 21:22:33,780 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_mcp_feedback.yaml 
+2026-12-22 21:22:33,782 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_card_provenance.yaml 
+2026-12-22 21:22:33,784 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_message_state.yaml 
+2026-12-22 21:22:33,785 INFO liquibase.changelog :: Reading resource: migrations/064/20260713_metabot_analytics_views_include_deleted.yaml 
+2026-12-22 21:22:33,786 INFO liquibase.changelog :: Reading resource: migrations/064/20260714_metabot_conversation_title.yaml 
+2026-12-22 21:22:33,788 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics.yaml 
+2026-12-22 21:22:33,789 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics_view.yaml 
+2026-12-22 21:22:33,791 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_data_app.yaml 
+2026-12-22 21:22:33,793 INFO liquibase.changelog :: Reading resource: migrations/064/20260718_workspace_status_columns.yaml 
+2026-12-22 21:22:33,796 INFO liquibase.changelog :: Reading resource: migrations/064/20260720_workspace_target_branch.yaml 
+2026-12-22 21:22:33,797 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:33,799 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_workspace_async_columns.yaml 
+2026-12-22 21:22:33,801 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_health_inspector_run_indexes.yaml 
+2026-12-22 21:22:33,802 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_metabot_fork_origin.yaml 
+2026-12-22 21:22:33,804 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_ai_analytics_views_v5_explorations_sources.yaml 
+2026-12-22 21:22:33,805 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_drop_field_usage.yaml 
+2026-12-22 21:22:33,806 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_metabot_conversations_v7_explorations_sources.yaml 
+2026-12-22 21:22:33,807 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_rename_query_execution_pkey.yaml 
+2026-12-22 21:22:33,808 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_backfill_entity_ids.yaml 
+2026-12-22 21:22:33,813 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_query_execution_partitioned.yaml 
+2026-12-22 21:22:33,815 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_stored_result_dataset_query_not_null.yaml 
+2026-12-22 21:22:33,816 INFO liquibase.changelog :: Reading resource: migrations/064/20260724_drop_workspace_tables.yaml 
+2026-12-22 21:22:33,818 INFO liquibase.changelog :: Reading resource: migrations/064/20260725_rename_query_execution_partition.yaml 
+2026-12-22 21:22:33,819 INFO liquibase.changelog :: Reading resource: migrations/064/20260804_exploration_summary_document.yaml 
+2026-12-22 21:22:33,821 INFO liquibase.changelog :: Reading resource: migrations/064/20260805_track_mfa_in_sessions.yaml 
+2026-12-22 21:22:33,822 INFO liquibase.changelog :: Reading resource: migrations/064/20260806_data_app_description.yaml 
+2026-12-22 21:22:33,823 INFO liquibase.changelog :: Reading resource: migrations/064/20260807_llm_provider_connections.yaml 
+2026-12-22 21:22:33,824 INFO liquibase.changelog :: Reading resource: migrations/064/20260811_embedding_theme_is_default.yaml 
+2026-12-22 21:22:33,825 INFO liquibase.changelog :: Reading resource: migrations/064/20260826_metabot_message_context_tokens.yaml 
+2026-12-22 21:22:33,826 INFO liquibase.changelog :: Reading resource: migrations/064/20260831_drop_exploration_block_type.yaml 
+2026-12-22 21:22:33,827 INFO liquibase.changelog :: Reading resource: migrations/064/20260901_field_data_sensitivity.yaml 
+2026-12-22 21:22:33,829 INFO liquibase.changelog :: Reading resource: migrations/064/20260907_data_app_permission.yaml 
+2026-12-22 21:22:33,831 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_field_user_settings_set_flags.yaml 
+2026-12-22 21:22:33,833 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_retire_mcp_v1_oauth_scopes.yaml 
+2026-12-22 21:22:33,835 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_glossary_entity_id.yaml 
+2026-12-22 21:22:33,837 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_table_user_settings.yaml 
+2026-12-22 21:22:33,840 INFO liquibase.changelog :: Reading resource: migrations/064/20260930_explorations_clear_edn_columns.yaml 
+2026-12-22 21:22:33,844 INFO liquibase.changelog :: Reading resource: migrations/064/20261014_embedding_sdk_react_18_host.yaml 
+2026-12-22 21:22:33,845 INFO liquibase.changelog :: Reading resource: migrations/065/20260907_api_key_usage_analytics.yaml 
+2026-12-22 21:22:33,847 INFO liquibase.changelog :: Reading resource: migrations/065/20260908_api_key_usage_analytics_embedding_hostname.yaml 
+2026-12-22 21:22:33,849 INFO liquibase.changelog :: Reading resource: migrations/065/20260909_timeline_event_entity_id.yaml 
+2026-12-22 21:22:33,851 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_ai_usage_log_provider.yaml 
+2026-12-22 21:22:33,852 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_api_key_usage_analytics_view.yaml 
+2026-12-22 21:22:33,853 INFO liquibase.changelog :: Reading resource: migrations/065/20260911_content_diagnostics.yaml 
+2026-12-22 21:22:33,856 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_data_app_version.yaml 
+2026-12-22 21:22:33,858 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_remote_sync_task_last_heartbeat_at.yaml 
+2026-12-22 21:22:33,860 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_transform_test.yaml 
+2026-12-22 21:22:33,862 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_mcp_group_permissions.yaml 
+2026-12-22 21:22:33,863 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_replace_legacy_data_app_access.yaml 
+2026-12-22 21:22:33,865 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_comment_reaction_emoji_h2_width.yaml 
+2026-12-22 21:22:33,866 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_session_end_tracking.yaml 
+2026-12-22 21:22:33,867 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_database_default_schema.yaml 
+2026-12-22 21:22:33,869 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_transform_test_run.yaml 
+2026-12-22 21:22:33,870 INFO liquibase.changelog :: Reading resource: migrations/065/20260925_database_initial_sync_error.yaml 
+2026-12-22 21:22:33,871 INFO liquibase.changelog :: Reading resource: migrations/065/20260929_content_view_v7_exploration.yaml 
+2026-12-22 21:22:33,872 INFO liquibase.changelog :: Reading resource: migrations/065/20261001_data_app_serialization.yaml 
+2026-12-22 21:22:33,875 INFO liquibase.changelog :: Reading resource: migrations/065/20261002_action_collection_id.yaml 
+2026-12-22 21:22:33,879 INFO liquibase.changelog :: Reading resource: migrations/065/20261003_drop_http_actions.yaml 
+2026-12-22 21:22:33,881 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_data_app_resource_collection.yaml 
+2026-12-22 21:22:33,882 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_library_dashboards.yaml 
+2026-12-22 21:22:33,883 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_sandbox_details_audit_log.yaml 
+2026-12-22 21:22:33,884 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_ai_analytics_views_conversation_title_source.yaml 
+2026-12-22 21:22:33,886 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_drop_data_app_drafts.yaml 
+2026-12-22 21:22:33,887 INFO liquibase.changelog :: Reading resource: migrations/065/20261008_metabot_message_finish_reason.yaml 
+2026-12-22 21:22:33,889 INFO liquibase.changelog :: Reading resource: migrations/065/20261013_oauth_jwt_bearer_client.yaml 
+2026-12-22 21:22:33,890 INFO liquibase.changelog :: Reading resource: migrations/065/20261014_drop_data_app_table_ids.yaml 
+2026-12-22 21:22:33,892 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_dependency_status_unresolved_tables.yaml 
+2026-12-22 21:22:33,894 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_entity_id_binary_collation.yaml 
+2026-12-22 21:22:33,900 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_python_library_is_default.yaml 
+2026-12-22 21:22:33,902 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_remote_sync_object_user_settings.yaml 
+2026-12-22 21:22:33,903 INFO liquibase.changelog :: Reading resource: migrations/065/20261018_dependency_change_detection.yaml 
+2026-12-22 21:22:33,908 INFO liquibase.changelog :: Reading resource: migrations/065/20261019_osi_ai_context_entity_id.yaml 
+2026-12-22 21:22:33,910 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_core_session_ended_by_user_index.yaml 
+2026-12-22 21:22:33,911 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_data_app_unique_resource_collection.yaml 
+2026-12-22 21:22:33,913 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_delete_actions_of_non_models.yaml 
+2026-12-22 21:22:33,914 INFO liquibase.changelog :: Reading resource: migrations/065/20261023_implicit_action_table_id.yaml 
+2026-12-22 21:22:33,915 INFO liquibase.changelog :: Reading resource: migrations/065/20261026_drop_admin_details.yaml 
+2026-12-22 21:22:33,916 INFO liquibase.changelog :: Reading resource: migrations/2026/20261006_db_router_anonymous_access.yaml 
+2026-12-22 21:22:33,917 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_card_enable_embedding_index.yaml 
+2026-12-22 21:22:33,918 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_dashboard_enable_embedding_index.yaml 
+2026-12-22 21:22:33,918 INFO liquibase.changelog :: Reading resource: migrations/2026/20261021_exploration_resolved_source_ids.yaml 
+2026-12-22 21:22:33,919 INFO liquibase.changelog :: Reading resource: migrations/2026/20261023_data_app_resource_collection_index.yaml 
+2026-12-22 21:22:33,920 INFO liquibase.changelog :: Reading resource: migrations/2026/20261024_drop_data_app_group_assignment.yaml 
+2026-12-22 21:22:33,922 INFO liquibase.changelog :: Reading resource: migrations/2026/20261026_deactivate_unused_builtin_transform_jobs.yaml 
+2026-12-22 21:22:33,924 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_change_log.yaml 
+2026-12-22 21:22:33,926 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_stored_result_resolved_source_ids.yaml 
+2026-12-22 21:22:33,928 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_move_user_settings_into_metabase_table_and_field.yaml 
+2026-12-22 21:22:33,930 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_unarchive_transforms_folders.yaml 
+2026-12-22 21:22:33,931 INFO liquibase.changelog :: Reading resource: migrations/2026/20261103_transform_source_database_delete_cascade.yaml 
+2026-12-22 21:22:33,932 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_data_test_run.yaml 
+2026-12-22 21:22:33,934 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_empty_library_dashboards.yaml 
+2026-12-22 21:22:33,936 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_report_card_collection_preview.yaml 
+2026-12-22 21:22:33,937 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_restore_workspaces.yaml 
+2026-12-22 21:22:33,940 INFO liquibase.changelog :: Reading resource: migrations/2026/20261108_drop_remote_sync_object.yaml 
+2026-12-22 21:22:33,942 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_card_test.yaml 
+2026-12-22 21:22:33,944 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_git_sync_read_write_over_unsynced_content.yaml 
+2026-12-22 21:22:33,945 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collection.yaml 
+2026-12-22 21:22:33,946 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collections.yaml 
+2026-12-22 21:22:33,947 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_rename_data_app_name_columns.yaml 
+2026-12-22 21:22:33,948 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_workspace_idempotency_key.yaml 
+2026-12-22 21:22:33,949 INFO liquibase.changelog :: Reading resource: migrations/2026/20261111_sql_parsing_shadow_difference.yaml 
+2026-12-22 21:22:33,951 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_database_index.yaml 
+2026-12-22 21:22:33,952 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_table_index.yaml 
+2026-12-22 21:22:33,953 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_metabase_table_published_index.yaml 
+2026-12-22 21:22:33,954 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_backfill_collection_permission_columns.yaml 
+2026-12-22 21:22:33,955 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_segment_test.yaml 
+2026-12-22 21:22:33,957 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_osi_ai_context_id.yaml 
+2026-12-22 21:22:33,958 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_user_settings_ids.yaml 
+2026-12-22 21:22:33,960 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_dashboardcard_series_position_unique.yaml 
+2026-12-22 21:22:33,961 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_data_test_now.yaml 
+2026-12-22 21:22:33,962 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_revoke_transforms_without_native.yaml 
+2026-12-22 21:22:33,963 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_transform_tag_name_unique.yaml 
+2026-12-22 21:22:33,964 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_upgrade_segment_definitions.yaml 
+2026-12-22 21:22:33,965 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_archived_directly_columns.yaml 
+2026-12-22 21:22:33,966 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_test_suite.yaml 
+2026-12-22 21:22:33,968 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_ai_usage_log_custom_expression_generate_source.yaml 
+2026-12-22 21:22:33,969 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_data_test_run_result.yaml 
+2026-12-22 21:22:33,972 INFO liquibase.changelog :: Reading resource: migrations/2026/20261120_segment_test_now.yaml 
+2026-12-22 21:22:33,975 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_collection_id_and_is_published.yaml 
+2026-12-22 21:22:33,980 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_transform_id.yaml 
+2026-12-22 21:22:33,985 INFO liquibase.changelog :: Reading resource: migrations/2026/20261124_metabot_llm_and_tool_call.yaml 
+2026-12-22 21:22:33,992 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_rename_personal_collection_owner_key.yaml 
+2026-12-22 21:22:33,994 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_retire_authoritative_data_authority.yaml 
+2026-12-22 21:22:33,996 INFO liquibase.changelog :: Reading resource: migrations/2026/20261126_query_execution_metabot_link.yaml 
+2026-12-22 21:22:33,998 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_backfill_table_data_layer_from_visibility_type.yaml 
+2026-12-22 21:22:34,000 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_metabot_call_trace_id.yaml 
+2026-12-22 21:22:34,002 INFO liquibase.changelog :: Reading resource: migrations/2026/20261128_remote_sync_worktrees.yaml 
+2026-12-22 21:22:34,145 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_drop_table_visibility_type.yaml 
+2026-12-22 21:22:34,150 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_message_prompt_fingerprint.yaml 
+2026-12-22 21:22:34,153 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_prompt_snapshot.yaml 
+2026-12-22 21:22:34,156 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_action_test.yaml 
+2026-12-22 21:22:34,159 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_create_permission_preview_session.yaml 
+2026-12-22 21:22:34,161 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_stored_result_worktree.yaml 
+2026-12-22 21:22:34,163 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_test_fixture.yaml 
+2026-12-22 21:22:34,164 INFO liquibase.changelog :: Reading resource: migrations/2026/20261201_security_advisory_notification_deliveries.yaml 
+2026-12-22 21:22:34,165 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_ai_analytics_views_doctor_profile.yaml 
+2026-12-22 21:22:34,166 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_remote_sync_object.yaml 
+2026-12-22 21:22:34,168 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_created_at_no_on_update.yaml 
+2026-12-22 21:22:34,169 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_test.yaml 
+2026-12-22 21:22:34,171 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_custom_viz_plugin_worktree.yaml 
+2026-12-22 21:22:34,172 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_segment_test_revisions_rollback.yaml 
+2026-12-22 21:22:34,173 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_usage_analytics_blank_stand_in_email.yaml 
+2026-12-22 21:22:34,174 INFO liquibase.changelog :: Reading resource: migrations/2026/20261205_usage_analytics_blank_recipient_external.yaml 
+2026-12-22 21:22:34,175 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_collection_remote_sync_indexes.yaml 
+2026-12-22 21:22:34,176 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_drop_unused_dependency_indexes.yaml 
+2026-12-22 21:22:34,177 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_add_metadata_sync_hashes.yaml 
+2026-12-22 21:22:34,178 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_worktree_field_view_single_select.yaml 
+2026-12-22 21:22:34,179 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_remote_sync_auto_import_off_over_unsynced_content.yaml 
+2026-12-22 21:22:34,180 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_rename_remote_sync_settings_to_git_sync.yaml 
+2026-12-22 21:22:34,181 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_add_report_card_curated_dimensions.yaml 
+2026-12-22 21:22:34,182 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_git_sync_mark_official_off_over_official_content.yaml 
+2026-12-22 21:22:34,182 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_metabot_llm_call_started_at_no_on_update.yaml 
+2026-12-22 21:22:34,183 INFO liquibase.changelog :: Reading resource: migrations/2026/20261211_convert_metric_dimensions_to_curated_dimensions.yaml 
+2026-12-22 21:22:34,185 INFO liquibase.changelog :: Reading resource: migrations/2026/20261212_collapsed_v66_checksums.yaml 
+2026-12-22 21:22:34,203 INFO liquibase :: Parsed changelog file 'liquibase.yaml' 
+2026-12-22 21:22:34,483 INFO app-db.encryption :: Database not encrypted and MB_ENCRYPTION_SECRET_KEY env variable not set. 
+2026-12-22 21:22:34,484 INFO app-db.setup :: Running Database Migrations... 
+2026-12-22 21:22:34,485 INFO app-db.setup :: Setting up Liquibase... 
+2026-12-22 21:22:34,489 INFO liquibase.database :: Set default schema name to PUBLIC 
+2026-12-22 21:22:34,495 INFO liquibase.changelog :: Reading resource: migrations/001_update_migrations.yaml 
+2026-12-22 21:22:34,572 INFO liquibase.changelog :: Reading resource: migrations/056_update_migrations.yaml 
+2026-12-22 21:22:34,581 INFO liquibase.changelog :: Reading resource: migrations/057_update_migrations.yaml 
+2026-12-22 21:22:34,598 INFO liquibase.changelog :: Reading resource: migrations/058_update_migrations.yaml 
+2026-12-22 21:22:34,611 INFO liquibase.changelog :: Reading resource: migrations/059_update_migrations.yaml 
+2026-12-22 21:22:34,635 INFO liquibase.changelog :: Reading resource: migrations/060/20260209_workspace_input_reshape.yaml 
+2026-12-22 21:22:34,640 INFO liquibase.changelog :: Reading resource: migrations/060/20260213_dimension_columns.yaml 
+2026-12-22 21:22:34,642 INFO liquibase.changelog :: Reading resource: migrations/060/20260216_analytics_views.yaml 
+2026-12-22 21:22:34,644 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_metabot_slack.yaml 
+2026-12-22 21:22:34,645 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_transform_source_tables.yaml 
+2026-12-22 21:22:34,646 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_table_transform_target.yaml 
+2026-12-22 21:22:34,647 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_workspace_api_key_cleanup.yaml 
+2026-12-22 21:22:34,648 INFO liquibase.changelog :: Reading resource: migrations/060/20260310_source_replacement_run.yaml 
+2026-12-22 21:22:34,650 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_delete_orphaned_v59_changesets.yaml 
+2026-12-22 21:22:34,651 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_oauth_server_tables.yaml 
+2026-12-22 21:22:34,654 INFO liquibase.changelog :: Reading resource: migrations/060/20260401_metabot_message_ai_proxied.yaml 
+2026-12-22 21:22:34,655 INFO liquibase.changelog :: Reading resource: migrations/060/20260402_dependency_status.yaml 
+2026-12-22 21:22:34,660 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log.yaml 
+2026-12-22 21:22:34,662 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log_ai_proxied.yaml 
+2026-12-22 21:22:34,663 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_transform_run_metered_as.yaml 
+2026-12-22 21:22:34,663 INFO liquibase.changelog :: Reading resource: migrations/060/20260501_metabot_source_feedback.yaml 
+2026-12-22 21:22:34,666 INFO liquibase.changelog :: Reading resource: migrations/060/20260522_transform_source_database_id_nullable.yaml 
+2026-12-22 21:22:34,667 INFO liquibase.changelog :: Reading resource: migrations/060/20260616_query_cache_refresh_lease.yaml 
+2026-12-22 21:22:34,668 INFO liquibase.changelog :: Reading resource: migrations/061/20260324_ai_controls.yaml 
+2026-12-22 21:22:34,669 INFO liquibase.changelog :: Reading resource: migrations/061/20260326_enhanced_usage_analytics.yaml 
+2026-12-22 21:22:34,673 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_ai_usage_log.yaml 
+2026-12-22 21:22:34,675 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_table_transform_target_fk.yaml 
+2026-12-22 21:22:34,714 INFO liquibase.changelog :: Reading resource: migrations/061/20260331_metabot_conversation_ip_address.yaml 
+2026-12-22 21:22:34,720 INFO liquibase.changelog :: Reading resource: migrations/061/20260401_metabot_analytics_views.yaml 
+2026-12-22 21:22:34,725 INFO liquibase.changelog :: Reading resource: migrations/061/20260408_embedding_theme.yaml 
+2026-12-22 21:22:34,730 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_created_at_index.yaml 
+2026-12-22 21:22:34,733 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_slack_metadata.yaml 
+2026-12-22 21:22:34,737 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_interestingness.yaml 
+2026-12-22 21:22:34,741 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_metabot_feedback.yaml 
+2026-12-22 21:22:34,745 INFO liquibase.changelog :: Reading resource: migrations/061/20260419_ai_usage_log_cache_tokens.yaml 
+2026-12-22 21:22:34,750 INFO liquibase.changelog :: Reading resource: migrations/061/20260420_metabot_conversation_embed_url.yaml 
+2026-12-22 21:22:34,753 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_ai_usage_log_conversation_id_index.yaml 
+2026-12-22 21:22:34,755 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_external_id.yaml 
+2026-12-22 21:22:34,758 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_user_conversation_index.yaml 
+2026-12-22 21:22:34,760 INFO liquibase.changelog :: Reading resource: migrations/061/20260422_drop_workspace_tables.yaml 
+2026-12-22 21:22:34,770 INFO liquibase.changelog :: Reading resource: migrations/061/20260423_data_complexity_score.yaml 
+2026-12-22 21:22:34,771 INFO liquibase.changelog :: Reading resource: migrations/061/20260424_metabot_feedback_multi_submitter.yaml 
+2026-12-22 21:22:34,776 INFO liquibase.changelog :: Reading resource: migrations/061/20260430_ai_usage_log_created_at_index.yaml 
+2026-12-22 21:22:34,778 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_metabot_conversation_pii_compliance.yaml 
+2026-12-22 21:22:34,783 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_transform_job_active.yaml 
+2026-12-22 21:22:34,785 INFO liquibase.changelog :: Reading resource: migrations/061/20260508_metabot_message_finished_error.yaml 
+2026-12-22 21:22:34,786 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_ai_usage_log_view_v3.yaml 
+2026-12-22 21:22:34,788 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_metabot_message_conversation_delete_cascade.yaml 
+2026-12-22 21:22:34,790 INFO liquibase.changelog :: Reading resource: migrations/061/20260512_metabot_message_view_v3_id_tiebreak.yaml 
+2026-12-22 21:22:34,792 INFO liquibase.changelog :: Reading resource: migrations/061/20260513_data_complexity_score_source.yaml 
+2026-12-22 21:22:34,797 INFO liquibase.changelog :: Reading resource: migrations/061/20260515_metabot_used_table.yaml 
+2026-12-22 21:22:34,800 INFO liquibase.changelog :: Reading resource: migrations/062/20260409_custom_viz_plugin.yaml 
+2026-12-22 21:22:34,802 INFO liquibase.changelog :: Reading resource: migrations/062/20260421_workspaces.yaml 
+2026-12-22 21:22:34,805 INFO liquibase.changelog :: Reading resource: migrations/062/20260424_mcp_query_handle.yaml 
+2026-12-22 21:22:34,808 INFO liquibase.changelog :: Reading resource: migrations/062/20260428_mcp_ui_query_handle_prompt.yaml 
+2026-12-22 21:22:34,809 INFO liquibase.changelog :: Reading resource: migrations/062/20260504_admin_details.yaml 
+2026-12-22 21:22:34,810 INFO liquibase.changelog :: Reading resource: migrations/062/20260506_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:34,812 INFO liquibase.changelog :: Reading resource: migrations/062/20260508_ghy_3388_heal_effective_type.yaml 
+2026-12-22 21:22:34,814 INFO liquibase.changelog :: Reading resource: migrations/062/20260513_legacy_library_root_entity_ids.yaml 
+2026-12-22 21:22:34,815 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_add_is_stub_to_metabase_database.yaml 
+2026-12-22 21:22:34,816 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_mcp_query_handle_session_id_length.yaml 
+2026-12-22 21:22:34,817 INFO liquibase.changelog :: Reading resource: migrations/062/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:34,819 INFO liquibase.changelog :: Reading resource: migrations/062/20260606_task_run_notification_id.yaml 
+2026-12-22 21:22:34,822 INFO liquibase.changelog :: Reading resource: migrations/062/20260707_collapse_uniform_table_permissions.yaml 
+2026-12-22 21:22:34,824 INFO liquibase.changelog :: Reading resource: migrations/063/20260521_health_inspector_runs.yaml 
+2026-12-22 21:22:34,825 INFO liquibase.changelog :: Reading resource: migrations/063/20260525_remove_slack_metabot.yaml 
+2026-12-22 21:22:34,826 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_ghy_3725_remote_sync_object_file_path.yaml 
+2026-12-22 21:22:34,827 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:34,828 INFO liquibase.changelog :: Reading resource: migrations/063/20260602_migrate_legacy_druid_driver.yaml 
+2026-12-22 21:22:34,830 INFO liquibase.changelog :: Reading resource: migrations/063/20260603_transform_run_heartbeat.yaml 
+2026-12-22 21:22:34,831 INFO liquibase.changelog :: Reading resource: migrations/063/20260604_curated_search_entries.yaml 
+2026-12-22 21:22:34,833 INFO liquibase.changelog :: Reading resource: migrations/063/20260608_sqlite_sample_database_downgrade.yaml 
+2026-12-22 21:22:34,833 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_remove_workspaces_permission.yaml 
+2026-12-22 21:22:34,834 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_table_curation_column_defaults.yaml 
+2026-12-22 21:22:34,835 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_composite_rollups.yaml 
+2026-12-22 21:22:34,836 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_rollups.yaml 
+2026-12-22 21:22:34,839 INFO liquibase.changelog :: Reading resource: migrations/063/20260612_uxw_4422_sso_relay_state.yaml 
+2026-12-22 21:22:34,841 INFO liquibase.changelog :: Reading resource: migrations/063/20260616_transform_run_job_run_id.yaml 
+2026-12-22 21:22:34,842 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3747_remote_sync_task_outcome.yaml 
+2026-12-22 21:22:34,843 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3933_remote_sync_object_content_hash.yaml 
+2026-12-22 21:22:34,844 INFO liquibase.changelog :: Reading resource: migrations/063/20260623_osi_ai_context.yaml 
+2026-12-22 21:22:34,845 INFO liquibase.changelog :: Reading resource: migrations/063/20260624_gdgt_2553_transform_table_dependencies.yaml 
+2026-12-22 21:22:34,846 INFO liquibase.changelog :: Reading resource: migrations/063/20260706_comment_reaction_emoji_collation.yaml 
+2026-12-22 21:22:34,847 INFO liquibase.changelog :: Reading resource: migrations/063/20260710_auth_identity_confirmed_at.yaml 
+2026-12-22 21:22:34,849 INFO liquibase.changelog :: Reading resource: migrations/063/20260714_field_fk_target_field_id_fk.yaml 
+2026-12-22 21:22:34,851 INFO liquibase.changelog :: Reading resource: migrations/063/20260717_delete_destination_db_permissions.yaml 
+2026-12-22 21:22:34,854 INFO liquibase.changelog :: Reading resource: migrations/063/20261014_custom_viz_plugin_resolve_pending.yaml 
+2026-12-22 21:22:34,857 INFO liquibase.changelog :: Reading resource: migrations/064/20260428_explorations.yaml 
+2026-12-22 21:22:34,872 INFO liquibase.changelog :: Reading resource: migrations/064/20260519_exploration_bookmark.yaml 
+2026-12-22 21:22:34,878 INFO liquibase.changelog :: Reading resource: migrations/064/20260610_metabot_message_data_version.yaml 
+2026-12-22 21:22:34,880 INFO liquibase.changelog :: Reading resource: migrations/064/20260615_metabase_table_indexes.yaml 
+2026-12-22 21:22:34,883 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics.yaml 
+2026-12-22 21:22:34,887 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics_view.yaml 
+2026-12-22 21:22:34,890 INFO liquibase.changelog :: Reading resource: migrations/064/20260624_persistent_queue.yaml 
+2026-12-22 21:22:34,894 INFO liquibase.changelog :: Reading resource: migrations/064/20260703_transform_dag_run.yaml 
+2026-12-22 21:22:34,901 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_mcp_feedback.yaml 
+2026-12-22 21:22:34,904 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_card_provenance.yaml 
+2026-12-22 21:22:34,907 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_message_state.yaml 
+2026-12-22 21:22:34,910 INFO liquibase.changelog :: Reading resource: migrations/064/20260713_metabot_analytics_views_include_deleted.yaml 
+2026-12-22 21:22:34,912 INFO liquibase.changelog :: Reading resource: migrations/064/20260714_metabot_conversation_title.yaml 
+2026-12-22 21:22:34,915 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics.yaml 
+2026-12-22 21:22:34,918 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics_view.yaml 
+2026-12-22 21:22:34,921 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_data_app.yaml 
+2026-12-22 21:22:34,925 INFO liquibase.changelog :: Reading resource: migrations/064/20260718_workspace_status_columns.yaml 
+2026-12-22 21:22:34,928 INFO liquibase.changelog :: Reading resource: migrations/064/20260720_workspace_target_branch.yaml 
+2026-12-22 21:22:34,930 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:34,933 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_workspace_async_columns.yaml 
+2026-12-22 21:22:34,937 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_health_inspector_run_indexes.yaml 
+2026-12-22 21:22:34,940 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_metabot_fork_origin.yaml 
+2026-12-22 21:22:34,943 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_ai_analytics_views_v5_explorations_sources.yaml 
+2026-12-22 21:22:34,945 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_drop_field_usage.yaml 
+2026-12-22 21:22:34,947 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_metabot_conversations_v7_explorations_sources.yaml 
+2026-12-22 21:22:34,949 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_rename_query_execution_pkey.yaml 
+2026-12-22 21:22:34,951 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_backfill_entity_ids.yaml 
+2026-12-22 21:22:34,960 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_query_execution_partitioned.yaml 
+2026-12-22 21:22:34,962 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_stored_result_dataset_query_not_null.yaml 
+2026-12-22 21:22:34,965 INFO liquibase.changelog :: Reading resource: migrations/064/20260724_drop_workspace_tables.yaml 
+2026-12-22 21:22:34,969 INFO liquibase.changelog :: Reading resource: migrations/064/20260725_rename_query_execution_partition.yaml 
+2026-12-22 21:22:34,971 INFO liquibase.changelog :: Reading resource: migrations/064/20260804_exploration_summary_document.yaml 
+2026-12-22 21:22:34,974 INFO liquibase.changelog :: Reading resource: migrations/064/20260805_track_mfa_in_sessions.yaml 
+2026-12-22 21:22:34,976 INFO liquibase.changelog :: Reading resource: migrations/064/20260806_data_app_description.yaml 
+2026-12-22 21:22:34,977 INFO liquibase.changelog :: Reading resource: migrations/064/20260807_llm_provider_connections.yaml 
+2026-12-22 21:22:34,979 INFO liquibase.changelog :: Reading resource: migrations/064/20260811_embedding_theme_is_default.yaml 
+2026-12-22 21:22:34,981 INFO liquibase.changelog :: Reading resource: migrations/064/20260826_metabot_message_context_tokens.yaml 
+2026-12-22 21:22:34,982 INFO liquibase.changelog :: Reading resource: migrations/064/20260831_drop_exploration_block_type.yaml 
+2026-12-22 21:22:34,984 INFO liquibase.changelog :: Reading resource: migrations/064/20260901_field_data_sensitivity.yaml 
+2026-12-22 21:22:34,986 INFO liquibase.changelog :: Reading resource: migrations/064/20260907_data_app_permission.yaml 
+2026-12-22 21:22:34,989 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_field_user_settings_set_flags.yaml 
+2026-12-22 21:22:34,993 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_retire_mcp_v1_oauth_scopes.yaml 
+2026-12-22 21:22:34,995 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_glossary_entity_id.yaml 
+2026-12-22 21:22:34,999 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_table_user_settings.yaml 
+2026-12-22 21:22:35,006 INFO liquibase.changelog :: Reading resource: migrations/064/20260930_explorations_clear_edn_columns.yaml 
+2026-12-22 21:22:35,011 INFO liquibase.changelog :: Reading resource: migrations/064/20261014_embedding_sdk_react_18_host.yaml 
+2026-12-22 21:22:35,014 INFO liquibase.changelog :: Reading resource: migrations/065/20260907_api_key_usage_analytics.yaml 
+2026-12-22 21:22:35,017 INFO liquibase.changelog :: Reading resource: migrations/065/20260908_api_key_usage_analytics_embedding_hostname.yaml 
+2026-12-22 21:22:35,018 INFO liquibase.changelog :: Reading resource: migrations/065/20260909_timeline_event_entity_id.yaml 
+2026-12-22 21:22:35,195 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_ai_usage_log_provider.yaml 
+2026-12-22 21:22:35,203 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_api_key_usage_analytics_view.yaml 
+2026-12-22 21:22:35,207 INFO liquibase.changelog :: Reading resource: migrations/065/20260911_content_diagnostics.yaml 
+2026-12-22 21:22:35,223 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_data_app_version.yaml 
+2026-12-22 21:22:35,227 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_remote_sync_task_last_heartbeat_at.yaml 
+2026-12-22 21:22:35,231 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_transform_test.yaml 
+2026-12-22 21:22:35,237 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_mcp_group_permissions.yaml 
+2026-12-22 21:22:35,242 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_replace_legacy_data_app_access.yaml 
+2026-12-22 21:22:35,248 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_comment_reaction_emoji_h2_width.yaml 
+2026-12-22 21:22:35,252 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_session_end_tracking.yaml 
+2026-12-22 21:22:35,257 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_database_default_schema.yaml 
+2026-12-22 21:22:35,261 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_transform_test_run.yaml 
+2026-12-22 21:22:35,265 INFO liquibase.changelog :: Reading resource: migrations/065/20260925_database_initial_sync_error.yaml 
+2026-12-22 21:22:35,268 INFO liquibase.changelog :: Reading resource: migrations/065/20260929_content_view_v7_exploration.yaml 
+2026-12-22 21:22:35,270 INFO liquibase.changelog :: Reading resource: migrations/065/20261001_data_app_serialization.yaml 
+2026-12-22 21:22:35,274 INFO liquibase.changelog :: Reading resource: migrations/065/20261002_action_collection_id.yaml 
+2026-12-22 21:22:35,277 INFO liquibase.changelog :: Reading resource: migrations/065/20261003_drop_http_actions.yaml 
+2026-12-22 21:22:35,279 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_data_app_resource_collection.yaml 
+2026-12-22 21:22:35,281 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_library_dashboards.yaml 
+2026-12-22 21:22:35,282 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_sandbox_details_audit_log.yaml 
+2026-12-22 21:22:35,284 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_ai_analytics_views_conversation_title_source.yaml 
+2026-12-22 21:22:35,286 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_drop_data_app_drafts.yaml 
+2026-12-22 21:22:35,288 INFO liquibase.changelog :: Reading resource: migrations/065/20261008_metabot_message_finish_reason.yaml 
+2026-12-22 21:22:35,290 INFO liquibase.changelog :: Reading resource: migrations/065/20261013_oauth_jwt_bearer_client.yaml 
+2026-12-22 21:22:35,291 INFO liquibase.changelog :: Reading resource: migrations/065/20261014_drop_data_app_table_ids.yaml 
+2026-12-22 21:22:35,292 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_dependency_status_unresolved_tables.yaml 
+2026-12-22 21:22:35,294 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_entity_id_binary_collation.yaml 
+2026-12-22 21:22:35,300 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_python_library_is_default.yaml 
+2026-12-22 21:22:35,302 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_remote_sync_object_user_settings.yaml 
+2026-12-22 21:22:35,304 INFO liquibase.changelog :: Reading resource: migrations/065/20261018_dependency_change_detection.yaml 
+2026-12-22 21:22:35,309 INFO liquibase.changelog :: Reading resource: migrations/065/20261019_osi_ai_context_entity_id.yaml 
+2026-12-22 21:22:35,312 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_core_session_ended_by_user_index.yaml 
+2026-12-22 21:22:35,313 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_data_app_unique_resource_collection.yaml 
+2026-12-22 21:22:35,315 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_delete_actions_of_non_models.yaml 
+2026-12-22 21:22:35,316 INFO liquibase.changelog :: Reading resource: migrations/065/20261023_implicit_action_table_id.yaml 
+2026-12-22 21:22:35,318 INFO liquibase.changelog :: Reading resource: migrations/065/20261026_drop_admin_details.yaml 
+2026-12-22 21:22:35,319 INFO liquibase.changelog :: Reading resource: migrations/2026/20261006_db_router_anonymous_access.yaml 
+2026-12-22 21:22:35,320 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_card_enable_embedding_index.yaml 
+2026-12-22 21:22:35,321 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_dashboard_enable_embedding_index.yaml 
+2026-12-22 21:22:35,322 INFO liquibase.changelog :: Reading resource: migrations/2026/20261021_exploration_resolved_source_ids.yaml 
+2026-12-22 21:22:35,323 INFO liquibase.changelog :: Reading resource: migrations/2026/20261023_data_app_resource_collection_index.yaml 
+2026-12-22 21:22:35,324 INFO liquibase.changelog :: Reading resource: migrations/2026/20261024_drop_data_app_group_assignment.yaml 
+2026-12-22 21:22:35,325 INFO liquibase.changelog :: Reading resource: migrations/2026/20261026_deactivate_unused_builtin_transform_jobs.yaml 
+2026-12-22 21:22:35,326 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_change_log.yaml 
+2026-12-22 21:22:35,326 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_stored_result_resolved_source_ids.yaml 
+2026-12-22 21:22:35,327 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_move_user_settings_into_metabase_table_and_field.yaml 
+2026-12-22 21:22:35,328 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_unarchive_transforms_folders.yaml 
+2026-12-22 21:22:35,329 INFO liquibase.changelog :: Reading resource: migrations/2026/20261103_transform_source_database_delete_cascade.yaml 
+2026-12-22 21:22:35,329 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_data_test_run.yaml 
+2026-12-22 21:22:35,331 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_empty_library_dashboards.yaml 
+2026-12-22 21:22:35,332 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_report_card_collection_preview.yaml 
+2026-12-22 21:22:35,333 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_restore_workspaces.yaml 
+2026-12-22 21:22:35,336 INFO liquibase.changelog :: Reading resource: migrations/2026/20261108_drop_remote_sync_object.yaml 
+2026-12-22 21:22:35,337 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_card_test.yaml 
+2026-12-22 21:22:35,338 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_git_sync_read_write_over_unsynced_content.yaml 
+2026-12-22 21:22:35,339 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collection.yaml 
+2026-12-22 21:22:35,340 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collections.yaml 
+2026-12-22 21:22:35,341 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_rename_data_app_name_columns.yaml 
+2026-12-22 21:22:35,342 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_workspace_idempotency_key.yaml 
+2026-12-22 21:22:35,343 INFO liquibase.changelog :: Reading resource: migrations/2026/20261111_sql_parsing_shadow_difference.yaml 
+2026-12-22 21:22:35,344 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_database_index.yaml 
+2026-12-22 21:22:35,345 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_table_index.yaml 
+2026-12-22 21:22:35,347 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_metabase_table_published_index.yaml 
+2026-12-22 21:22:35,348 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_backfill_collection_permission_columns.yaml 
+2026-12-22 21:22:35,349 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_segment_test.yaml 
+2026-12-22 21:22:35,350 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_osi_ai_context_id.yaml 
+2026-12-22 21:22:35,352 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_user_settings_ids.yaml 
+2026-12-22 21:22:35,353 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_dashboardcard_series_position_unique.yaml 
+2026-12-22 21:22:35,355 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_data_test_now.yaml 
+2026-12-22 21:22:35,356 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_revoke_transforms_without_native.yaml 
+2026-12-22 21:22:35,357 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_transform_tag_name_unique.yaml 
+2026-12-22 21:22:35,357 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_upgrade_segment_definitions.yaml 
+2026-12-22 21:22:35,358 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_archived_directly_columns.yaml 
+2026-12-22 21:22:35,359 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_test_suite.yaml 
+2026-12-22 21:22:35,361 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_ai_usage_log_custom_expression_generate_source.yaml 
+2026-12-22 21:22:35,362 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_data_test_run_result.yaml 
+2026-12-22 21:22:35,363 INFO liquibase.changelog :: Reading resource: migrations/2026/20261120_segment_test_now.yaml 
+2026-12-22 21:22:35,364 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_collection_id_and_is_published.yaml 
+2026-12-22 21:22:35,365 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_transform_id.yaml 
+2026-12-22 21:22:35,367 INFO liquibase.changelog :: Reading resource: migrations/2026/20261124_metabot_llm_and_tool_call.yaml 
+2026-12-22 21:22:35,370 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_rename_personal_collection_owner_key.yaml 
+2026-12-22 21:22:35,372 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_retire_authoritative_data_authority.yaml 
+2026-12-22 21:22:35,373 INFO liquibase.changelog :: Reading resource: migrations/2026/20261126_query_execution_metabot_link.yaml 
+2026-12-22 21:22:35,374 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_backfill_table_data_layer_from_visibility_type.yaml 
+2026-12-22 21:22:35,375 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_metabot_call_trace_id.yaml 
+2026-12-22 21:22:35,376 INFO liquibase.changelog :: Reading resource: migrations/2026/20261128_remote_sync_worktrees.yaml 
+2026-12-22 21:22:35,449 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_drop_table_visibility_type.yaml 
+2026-12-22 21:22:35,453 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_message_prompt_fingerprint.yaml 
+2026-12-22 21:22:35,455 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_prompt_snapshot.yaml 
+2026-12-22 21:22:35,456 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_action_test.yaml 
+2026-12-22 21:22:35,458 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_create_permission_preview_session.yaml 
+2026-12-22 21:22:35,460 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_stored_result_worktree.yaml 
+2026-12-22 21:22:35,461 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_test_fixture.yaml 
+2026-12-22 21:22:35,463 INFO liquibase.changelog :: Reading resource: migrations/2026/20261201_security_advisory_notification_deliveries.yaml 
+2026-12-22 21:22:35,464 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_ai_analytics_views_doctor_profile.yaml 
+2026-12-22 21:22:35,465 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_remote_sync_object.yaml 
+2026-12-22 21:22:35,466 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_created_at_no_on_update.yaml 
+2026-12-22 21:22:35,466 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_test.yaml 
+2026-12-22 21:22:35,468 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_custom_viz_plugin_worktree.yaml 
+2026-12-22 21:22:35,469 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_segment_test_revisions_rollback.yaml 
+2026-12-22 21:22:35,470 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_usage_analytics_blank_stand_in_email.yaml 
+2026-12-22 21:22:35,470 INFO liquibase.changelog :: Reading resource: migrations/2026/20261205_usage_analytics_blank_recipient_external.yaml 
+2026-12-22 21:22:35,471 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_collection_remote_sync_indexes.yaml 
+2026-12-22 21:22:35,472 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_drop_unused_dependency_indexes.yaml 
+2026-12-22 21:22:35,472 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_add_metadata_sync_hashes.yaml 
+2026-12-22 21:22:35,473 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_worktree_field_view_single_select.yaml 
+2026-12-22 21:22:35,474 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_remote_sync_auto_import_off_over_unsynced_content.yaml 
+2026-12-22 21:22:35,475 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_rename_remote_sync_settings_to_git_sync.yaml 
+2026-12-22 21:22:35,475 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_add_report_card_curated_dimensions.yaml 
+2026-12-22 21:22:35,476 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_git_sync_mark_official_off_over_official_content.yaml 
+2026-12-22 21:22:35,476 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_metabot_llm_call_started_at_no_on_update.yaml 
+2026-12-22 21:22:35,477 INFO liquibase.changelog :: Reading resource: migrations/2026/20261211_convert_metric_dimensions_to_curated_dimensions.yaml 
+2026-12-22 21:22:35,478 INFO liquibase.changelog :: Reading resource: migrations/2026/20261212_collapsed_v66_checksums.yaml 
+2026-12-22 21:22:35,490 INFO liquibase :: Parsed changelog file 'liquibase.yaml' 
+2026-12-22 21:22:35,495 INFO app-db.liquibase :: Updating liquibase table to reflect consolidated changeset filenames 
+2026-12-22 21:22:35,516 INFO liquibase.lockservice :: Successfully acquired change log lock 
+2026-12-22 21:22:35,518 INFO app-db.liquibase :: No migration lock found. 
+2026-12-22 21:22:35,519 INFO app-db.liquibase :: Migration lock acquired. 
+2026-12-22 21:22:35,622 INFO liquibase.lockservice :: Successfully released change log lock 
+2026-12-22 21:22:35,655 INFO app-db.setup :: Liquibase is ready. 
+2026-12-22 21:22:35,656 INFO app-db.liquibase :: Checking if Database has unrun migrations... 
+2026-12-22 21:22:35,660 INFO liquibase.database :: Set default schema name to PUBLIC 
+2026-12-22 21:22:35,664 INFO liquibase.changelog :: Reading resource: migrations/001_update_migrations.yaml 
+2026-12-22 21:22:35,742 INFO liquibase.changelog :: Reading resource: migrations/056_update_migrations.yaml 
+2026-12-22 21:22:35,747 INFO liquibase.changelog :: Reading resource: migrations/057_update_migrations.yaml 
+2026-12-22 21:22:35,762 INFO liquibase.changelog :: Reading resource: migrations/058_update_migrations.yaml 
+2026-12-22 21:22:35,773 INFO liquibase.changelog :: Reading resource: migrations/059_update_migrations.yaml 
+2026-12-22 21:22:35,795 INFO liquibase.changelog :: Reading resource: migrations/060/20260209_workspace_input_reshape.yaml 
+2026-12-22 21:22:35,799 INFO liquibase.changelog :: Reading resource: migrations/060/20260213_dimension_columns.yaml 
+2026-12-22 21:22:35,800 INFO liquibase.changelog :: Reading resource: migrations/060/20260216_analytics_views.yaml 
+2026-12-22 21:22:35,802 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_metabot_slack.yaml 
+2026-12-22 21:22:35,803 INFO liquibase.changelog :: Reading resource: migrations/060/20260303_transform_source_tables.yaml 
+2026-12-22 21:22:35,804 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_table_transform_target.yaml 
+2026-12-22 21:22:35,805 INFO liquibase.changelog :: Reading resource: migrations/060/20260307_workspace_api_key_cleanup.yaml 
+2026-12-22 21:22:35,806 INFO liquibase.changelog :: Reading resource: migrations/060/20260310_source_replacement_run.yaml 
+2026-12-22 21:22:35,807 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_delete_orphaned_v59_changesets.yaml 
+2026-12-22 21:22:35,807 INFO liquibase.changelog :: Reading resource: migrations/060/20260311_oauth_server_tables.yaml 
+2026-12-22 21:22:35,810 INFO liquibase.changelog :: Reading resource: migrations/060/20260401_metabot_message_ai_proxied.yaml 
+2026-12-22 21:22:35,810 INFO liquibase.changelog :: Reading resource: migrations/060/20260402_dependency_status.yaml 
+2026-12-22 21:22:35,815 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log.yaml 
+2026-12-22 21:22:35,816 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_ai_usage_log_ai_proxied.yaml 
+2026-12-22 21:22:35,817 INFO liquibase.changelog :: Reading resource: migrations/060/20260415_transform_run_metered_as.yaml 
+2026-12-22 21:22:35,817 INFO liquibase.changelog :: Reading resource: migrations/060/20260501_metabot_source_feedback.yaml 
+2026-12-22 21:22:35,819 INFO liquibase.changelog :: Reading resource: migrations/060/20260522_transform_source_database_id_nullable.yaml 
+2026-12-22 21:22:35,820 INFO liquibase.changelog :: Reading resource: migrations/060/20260616_query_cache_refresh_lease.yaml 
+2026-12-22 21:22:35,820 INFO liquibase.changelog :: Reading resource: migrations/061/20260324_ai_controls.yaml 
+2026-12-22 21:22:35,821 INFO liquibase.changelog :: Reading resource: migrations/061/20260326_enhanced_usage_analytics.yaml 
+2026-12-22 21:22:35,824 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_ai_usage_log.yaml 
+2026-12-22 21:22:35,825 INFO liquibase.changelog :: Reading resource: migrations/061/20260330_table_transform_target_fk.yaml 
+2026-12-22 21:22:35,828 INFO liquibase.changelog :: Reading resource: migrations/061/20260331_metabot_conversation_ip_address.yaml 
+2026-12-22 21:22:35,829 INFO liquibase.changelog :: Reading resource: migrations/061/20260401_metabot_analytics_views.yaml 
+2026-12-22 21:22:35,829 INFO liquibase.changelog :: Reading resource: migrations/061/20260408_embedding_theme.yaml 
+2026-12-22 21:22:35,830 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_created_at_index.yaml 
+2026-12-22 21:22:35,831 INFO liquibase.changelog :: Reading resource: migrations/061/20260409_metabot_conversation_slack_metadata.yaml 
+2026-12-22 21:22:35,831 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_interestingness.yaml 
+2026-12-22 21:22:35,832 INFO liquibase.changelog :: Reading resource: migrations/061/20260417_metabot_feedback.yaml 
+2026-12-22 21:22:35,832 INFO liquibase.changelog :: Reading resource: migrations/061/20260419_ai_usage_log_cache_tokens.yaml 
+2026-12-22 21:22:35,833 INFO liquibase.changelog :: Reading resource: migrations/061/20260420_metabot_conversation_embed_url.yaml 
+2026-12-22 21:22:35,833 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_ai_usage_log_conversation_id_index.yaml 
+2026-12-22 21:22:35,834 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_external_id.yaml 
+2026-12-22 21:22:35,834 INFO liquibase.changelog :: Reading resource: migrations/061/20260421_metabot_message_user_conversation_index.yaml 
+2026-12-22 21:22:35,835 INFO liquibase.changelog :: Reading resource: migrations/061/20260422_drop_workspace_tables.yaml 
+2026-12-22 21:22:35,841 INFO liquibase.changelog :: Reading resource: migrations/061/20260423_data_complexity_score.yaml 
+2026-12-22 21:22:35,842 INFO liquibase.changelog :: Reading resource: migrations/061/20260424_metabot_feedback_multi_submitter.yaml 
+2026-12-22 21:22:35,844 INFO liquibase.changelog :: Reading resource: migrations/061/20260430_ai_usage_log_created_at_index.yaml 
+2026-12-22 21:22:35,845 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_metabot_conversation_pii_compliance.yaml 
+2026-12-22 21:22:35,846 INFO liquibase.changelog :: Reading resource: migrations/061/20260504_transform_job_active.yaml 
+2026-12-22 21:22:35,847 INFO liquibase.changelog :: Reading resource: migrations/061/20260508_metabot_message_finished_error.yaml 
+2026-12-22 21:22:35,847 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_ai_usage_log_view_v3.yaml 
+2026-12-22 21:22:35,848 INFO liquibase.changelog :: Reading resource: migrations/061/20260511_metabot_message_conversation_delete_cascade.yaml 
+2026-12-22 21:22:35,849 INFO liquibase.changelog :: Reading resource: migrations/061/20260512_metabot_message_view_v3_id_tiebreak.yaml 
+2026-12-22 21:22:35,849 INFO liquibase.changelog :: Reading resource: migrations/061/20260513_data_complexity_score_source.yaml 
+2026-12-22 21:22:35,850 INFO liquibase.changelog :: Reading resource: migrations/061/20260515_metabot_used_table.yaml 
+2026-12-22 21:22:35,851 INFO liquibase.changelog :: Reading resource: migrations/062/20260409_custom_viz_plugin.yaml 
+2026-12-22 21:22:35,852 INFO liquibase.changelog :: Reading resource: migrations/062/20260421_workspaces.yaml 
+2026-12-22 21:22:35,854 INFO liquibase.changelog :: Reading resource: migrations/062/20260424_mcp_query_handle.yaml 
+2026-12-22 21:22:35,855 INFO liquibase.changelog :: Reading resource: migrations/062/20260428_mcp_ui_query_handle_prompt.yaml 
+2026-12-22 21:22:35,855 INFO liquibase.changelog :: Reading resource: migrations/062/20260504_admin_details.yaml 
+2026-12-22 21:22:35,856 INFO liquibase.changelog :: Reading resource: migrations/062/20260506_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:35,857 INFO liquibase.changelog :: Reading resource: migrations/062/20260508_ghy_3388_heal_effective_type.yaml 
+2026-12-22 21:22:35,858 INFO liquibase.changelog :: Reading resource: migrations/062/20260513_legacy_library_root_entity_ids.yaml 
+2026-12-22 21:22:35,859 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_add_is_stub_to_metabase_database.yaml 
+2026-12-22 21:22:35,860 INFO liquibase.changelog :: Reading resource: migrations/062/20260526_mcp_query_handle_session_id_length.yaml 
+2026-12-22 21:22:35,861 INFO liquibase.changelog :: Reading resource: migrations/062/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:35,862 INFO liquibase.changelog :: Reading resource: migrations/062/20260606_task_run_notification_id.yaml 
+2026-12-22 21:22:35,863 INFO liquibase.changelog :: Reading resource: migrations/062/20260707_collapse_uniform_table_permissions.yaml 
+2026-12-22 21:22:35,864 INFO liquibase.changelog :: Reading resource: migrations/063/20260521_health_inspector_runs.yaml 
+2026-12-22 21:22:35,864 INFO liquibase.changelog :: Reading resource: migrations/063/20260525_remove_slack_metabot.yaml 
+2026-12-22 21:22:35,865 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_ghy_3725_remote_sync_object_file_path.yaml 
+2026-12-22 21:22:35,865 INFO liquibase.changelog :: Reading resource: migrations/063/20260601_oauth_client_event.yaml 
+2026-12-22 21:22:35,866 INFO liquibase.changelog :: Reading resource: migrations/063/20260602_migrate_legacy_druid_driver.yaml 
+2026-12-22 21:22:35,867 INFO liquibase.changelog :: Reading resource: migrations/063/20260603_transform_run_heartbeat.yaml 
+2026-12-22 21:22:35,868 INFO liquibase.changelog :: Reading resource: migrations/063/20260604_curated_search_entries.yaml 
+2026-12-22 21:22:35,869 INFO liquibase.changelog :: Reading resource: migrations/063/20260608_sqlite_sample_database_downgrade.yaml 
+2026-12-22 21:22:35,869 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_remove_workspaces_permission.yaml 
+2026-12-22 21:22:35,870 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_table_curation_column_defaults.yaml 
+2026-12-22 21:22:35,870 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_composite_rollups.yaml 
+2026-12-22 21:22:35,871 INFO liquibase.changelog :: Reading resource: migrations/063/20260610_usage_metadata_rollups.yaml 
+2026-12-22 21:22:35,873 INFO liquibase.changelog :: Reading resource: migrations/063/20260612_uxw_4422_sso_relay_state.yaml 
+2026-12-22 21:22:35,874 INFO liquibase.changelog :: Reading resource: migrations/063/20260616_transform_run_job_run_id.yaml 
+2026-12-22 21:22:35,875 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3747_remote_sync_task_outcome.yaml 
+2026-12-22 21:22:35,876 INFO liquibase.changelog :: Reading resource: migrations/063/20260618_ghy_3933_remote_sync_object_content_hash.yaml 
+2026-12-22 21:22:35,876 INFO liquibase.changelog :: Reading resource: migrations/063/20260623_osi_ai_context.yaml 
+2026-12-22 21:22:35,877 INFO liquibase.changelog :: Reading resource: migrations/063/20260624_gdgt_2553_transform_table_dependencies.yaml 
+2026-12-22 21:22:35,877 INFO liquibase.changelog :: Reading resource: migrations/063/20260706_comment_reaction_emoji_collation.yaml 
+2026-12-22 21:22:35,878 INFO liquibase.changelog :: Reading resource: migrations/063/20260710_auth_identity_confirmed_at.yaml 
+2026-12-22 21:22:35,879 INFO liquibase.changelog :: Reading resource: migrations/063/20260714_field_fk_target_field_id_fk.yaml 
+2026-12-22 21:22:35,881 INFO liquibase.changelog :: Reading resource: migrations/063/20260717_delete_destination_db_permissions.yaml 
+2026-12-22 21:22:35,881 INFO liquibase.changelog :: Reading resource: migrations/063/20261014_custom_viz_plugin_resolve_pending.yaml 
+2026-12-22 21:22:35,882 INFO liquibase.changelog :: Reading resource: migrations/064/20260428_explorations.yaml 
+2026-12-22 21:22:35,889 INFO liquibase.changelog :: Reading resource: migrations/064/20260519_exploration_bookmark.yaml 
+2026-12-22 21:22:35,891 INFO liquibase.changelog :: Reading resource: migrations/064/20260610_metabot_message_data_version.yaml 
+2026-12-22 21:22:35,893 INFO liquibase.changelog :: Reading resource: migrations/064/20260615_metabase_table_indexes.yaml 
+2026-12-22 21:22:35,896 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics.yaml 
+2026-12-22 21:22:35,897 INFO liquibase.changelog :: Reading resource: migrations/064/20260623_mcp_usage_analytics_view.yaml 
+2026-12-22 21:22:35,898 INFO liquibase.changelog :: Reading resource: migrations/064/20260624_persistent_queue.yaml 
+2026-12-22 21:22:35,899 INFO liquibase.changelog :: Reading resource: migrations/064/20260703_transform_dag_run.yaml 
+2026-12-22 21:22:35,902 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_mcp_feedback.yaml 
+2026-12-22 21:22:35,903 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_card_provenance.yaml 
+2026-12-22 21:22:35,904 INFO liquibase.changelog :: Reading resource: migrations/064/20260706_metabot_message_state.yaml 
+2026-12-22 21:22:35,905 INFO liquibase.changelog :: Reading resource: migrations/064/20260713_metabot_analytics_views_include_deleted.yaml 
+2026-12-22 21:22:35,905 INFO liquibase.changelog :: Reading resource: migrations/064/20260714_metabot_conversation_title.yaml 
+2026-12-22 21:22:35,906 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics.yaml 
+2026-12-22 21:22:35,907 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_cli_usage_analytics_view.yaml 
+2026-12-22 21:22:35,908 INFO liquibase.changelog :: Reading resource: migrations/064/20260717_data_app.yaml 
+2026-12-22 21:22:35,910 INFO liquibase.changelog :: Reading resource: migrations/064/20260718_workspace_status_columns.yaml 
+2026-12-22 21:22:35,911 INFO liquibase.changelog :: Reading resource: migrations/064/20260720_workspace_target_branch.yaml 
+2026-12-22 21:22:35,911 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_metadata_import_staging_tables.yaml 
+2026-12-22 21:22:35,912 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_drop_workspace_async_columns.yaml 
+2026-12-22 21:22:35,913 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_health_inspector_run_indexes.yaml 
+2026-12-22 21:22:35,914 INFO liquibase.changelog :: Reading resource: migrations/064/20260721_metabot_fork_origin.yaml 
+2026-12-22 21:22:35,915 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_ai_analytics_views_v5_explorations_sources.yaml 
+2026-12-22 21:22:35,916 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_drop_field_usage.yaml 
+2026-12-22 21:22:35,916 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_metabot_conversations_v7_explorations_sources.yaml 
+2026-12-22 21:22:35,917 INFO liquibase.changelog :: Reading resource: migrations/064/20260722_rename_query_execution_pkey.yaml 
+2026-12-22 21:22:35,917 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_backfill_entity_ids.yaml 
+2026-12-22 21:22:35,919 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_query_execution_partitioned.yaml 
+2026-12-22 21:22:35,920 INFO liquibase.changelog :: Reading resource: migrations/064/20260723_stored_result_dataset_query_not_null.yaml 
+2026-12-22 21:22:35,921 INFO liquibase.changelog :: Reading resource: migrations/064/20260724_drop_workspace_tables.yaml 
+2026-12-22 21:22:35,922 INFO liquibase.changelog :: Reading resource: migrations/064/20260725_rename_query_execution_partition.yaml 
+2026-12-22 21:22:35,923 INFO liquibase.changelog :: Reading resource: migrations/064/20260804_exploration_summary_document.yaml 
+2026-12-22 21:22:35,924 INFO liquibase.changelog :: Reading resource: migrations/064/20260805_track_mfa_in_sessions.yaml 
+2026-12-22 21:22:35,925 INFO liquibase.changelog :: Reading resource: migrations/064/20260806_data_app_description.yaml 
+2026-12-22 21:22:35,925 INFO liquibase.changelog :: Reading resource: migrations/064/20260807_llm_provider_connections.yaml 
+2026-12-22 21:22:35,925 INFO liquibase.changelog :: Reading resource: migrations/064/20260811_embedding_theme_is_default.yaml 
+2026-12-22 21:22:35,926 INFO liquibase.changelog :: Reading resource: migrations/064/20260826_metabot_message_context_tokens.yaml 
+2026-12-22 21:22:35,926 INFO liquibase.changelog :: Reading resource: migrations/064/20260831_drop_exploration_block_type.yaml 
+2026-12-22 21:22:35,927 INFO liquibase.changelog :: Reading resource: migrations/064/20260901_field_data_sensitivity.yaml 
+2026-12-22 21:22:35,927 INFO liquibase.changelog :: Reading resource: migrations/064/20260907_data_app_permission.yaml 
+2026-12-22 21:22:35,928 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_field_user_settings_set_flags.yaml 
+2026-12-22 21:22:35,929 INFO liquibase.changelog :: Reading resource: migrations/064/20260909_retire_mcp_v1_oauth_scopes.yaml 
+2026-12-22 21:22:35,930 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_glossary_entity_id.yaml 
+2026-12-22 21:22:35,931 INFO liquibase.changelog :: Reading resource: migrations/064/20260911_table_user_settings.yaml 
+2026-12-22 21:22:35,933 INFO liquibase.changelog :: Reading resource: migrations/064/20260930_explorations_clear_edn_columns.yaml 
+2026-12-22 21:22:35,934 INFO liquibase.changelog :: Reading resource: migrations/064/20261014_embedding_sdk_react_18_host.yaml 
+2026-12-22 21:22:35,935 INFO liquibase.changelog :: Reading resource: migrations/065/20260907_api_key_usage_analytics.yaml 
+2026-12-22 21:22:35,936 INFO liquibase.changelog :: Reading resource: migrations/065/20260908_api_key_usage_analytics_embedding_hostname.yaml 
+2026-12-22 21:22:35,936 INFO liquibase.changelog :: Reading resource: migrations/065/20260909_timeline_event_entity_id.yaml 
+2026-12-22 21:22:35,937 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_ai_usage_log_provider.yaml 
+2026-12-22 21:22:35,938 INFO liquibase.changelog :: Reading resource: migrations/065/20260910_api_key_usage_analytics_view.yaml 
+2026-12-22 21:22:35,939 INFO liquibase.changelog :: Reading resource: migrations/065/20260911_content_diagnostics.yaml 
+2026-12-22 21:22:35,941 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_data_app_version.yaml 
+2026-12-22 21:22:35,942 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_remote_sync_task_last_heartbeat_at.yaml 
+2026-12-22 21:22:35,942 INFO liquibase.changelog :: Reading resource: migrations/065/20260915_transform_test.yaml 
+2026-12-22 21:22:35,943 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_mcp_group_permissions.yaml 
+2026-12-22 21:22:35,944 INFO liquibase.changelog :: Reading resource: migrations/065/20260916_replace_legacy_data_app_access.yaml 
+2026-12-22 21:22:35,945 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_comment_reaction_emoji_h2_width.yaml 
+2026-12-22 21:22:35,946 INFO liquibase.changelog :: Reading resource: migrations/065/20260917_session_end_tracking.yaml 
+2026-12-22 21:22:35,947 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_database_default_schema.yaml 
+2026-12-22 21:22:35,947 INFO liquibase.changelog :: Reading resource: migrations/065/20260918_transform_test_run.yaml 
+2026-12-22 21:22:35,948 INFO liquibase.changelog :: Reading resource: migrations/065/20260925_database_initial_sync_error.yaml 
+2026-12-22 21:22:35,949 INFO liquibase.changelog :: Reading resource: migrations/065/20260929_content_view_v7_exploration.yaml 
+2026-12-22 21:22:35,949 INFO liquibase.changelog :: Reading resource: migrations/065/20261001_data_app_serialization.yaml 
+2026-12-22 21:22:35,950 INFO liquibase.changelog :: Reading resource: migrations/065/20261002_action_collection_id.yaml 
+2026-12-22 21:22:35,952 INFO liquibase.changelog :: Reading resource: migrations/065/20261003_drop_http_actions.yaml 
+2026-12-22 21:22:35,952 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_data_app_resource_collection.yaml 
+2026-12-22 21:22:35,953 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_library_dashboards.yaml 
+2026-12-22 21:22:35,953 INFO liquibase.changelog :: Reading resource: migrations/065/20261006_sandbox_details_audit_log.yaml 
+2026-12-22 21:22:35,954 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_ai_analytics_views_conversation_title_source.yaml 
+2026-12-22 21:22:35,955 INFO liquibase.changelog :: Reading resource: migrations/065/20261007_drop_data_app_drafts.yaml 
+2026-12-22 21:22:35,956 INFO liquibase.changelog :: Reading resource: migrations/065/20261008_metabot_message_finish_reason.yaml 
+2026-12-22 21:22:35,956 INFO liquibase.changelog :: Reading resource: migrations/065/20261013_oauth_jwt_bearer_client.yaml 
+2026-12-22 21:22:35,957 INFO liquibase.changelog :: Reading resource: migrations/065/20261014_drop_data_app_table_ids.yaml 
+2026-12-22 21:22:35,957 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_dependency_status_unresolved_tables.yaml 
+2026-12-22 21:22:35,958 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_entity_id_binary_collation.yaml 
+2026-12-22 21:22:35,963 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_python_library_is_default.yaml 
+2026-12-22 21:22:35,963 INFO liquibase.changelog :: Reading resource: migrations/065/20261016_remote_sync_object_user_settings.yaml 
+2026-12-22 21:22:35,964 INFO liquibase.changelog :: Reading resource: migrations/065/20261018_dependency_change_detection.yaml 
+2026-12-22 21:22:35,967 INFO liquibase.changelog :: Reading resource: migrations/065/20261019_osi_ai_context_entity_id.yaml 
+2026-12-22 21:22:35,968 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_core_session_ended_by_user_index.yaml 
+2026-12-22 21:22:35,969 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_data_app_unique_resource_collection.yaml 
+2026-12-22 21:22:35,970 INFO liquibase.changelog :: Reading resource: migrations/065/20261022_delete_actions_of_non_models.yaml 
+2026-12-22 21:22:35,970 INFO liquibase.changelog :: Reading resource: migrations/065/20261023_implicit_action_table_id.yaml 
+2026-12-22 21:22:35,971 INFO liquibase.changelog :: Reading resource: migrations/065/20261026_drop_admin_details.yaml 
+2026-12-22 21:22:35,971 INFO liquibase.changelog :: Reading resource: migrations/2026/20261006_db_router_anonymous_access.yaml 
+2026-12-22 21:22:35,972 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_card_enable_embedding_index.yaml 
+2026-12-22 21:22:35,972 INFO liquibase.changelog :: Reading resource: migrations/2026/20261019_report_dashboard_enable_embedding_index.yaml 
+2026-12-22 21:22:35,973 INFO liquibase.changelog :: Reading resource: migrations/2026/20261021_exploration_resolved_source_ids.yaml 
+2026-12-22 21:22:35,973 INFO liquibase.changelog :: Reading resource: migrations/2026/20261023_data_app_resource_collection_index.yaml 
+2026-12-22 21:22:35,974 INFO liquibase.changelog :: Reading resource: migrations/2026/20261024_drop_data_app_group_assignment.yaml 
+2026-12-22 21:22:35,974 INFO liquibase.changelog :: Reading resource: migrations/2026/20261026_deactivate_unused_builtin_transform_jobs.yaml 
+2026-12-22 21:22:35,975 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_change_log.yaml 
+2026-12-22 21:22:35,975 INFO liquibase.changelog :: Reading resource: migrations/2026/20261028_stored_result_resolved_source_ids.yaml 
+2026-12-22 21:22:35,976 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_move_user_settings_into_metabase_table_and_field.yaml 
+2026-12-22 21:22:35,977 INFO liquibase.changelog :: Reading resource: migrations/2026/20261102_unarchive_transforms_folders.yaml 
+2026-12-22 21:22:35,977 INFO liquibase.changelog :: Reading resource: migrations/2026/20261103_transform_source_database_delete_cascade.yaml 
+2026-12-22 21:22:35,978 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_data_test_run.yaml 
+2026-12-22 21:22:35,979 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_empty_library_dashboards.yaml 
+2026-12-22 21:22:35,980 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_drop_report_card_collection_preview.yaml 
+2026-12-22 21:22:35,981 INFO liquibase.changelog :: Reading resource: migrations/2026/20261106_restore_workspaces.yaml 
+2026-12-22 21:22:35,983 INFO liquibase.changelog :: Reading resource: migrations/2026/20261108_drop_remote_sync_object.yaml 
+2026-12-22 21:22:35,983 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_card_test.yaml 
+2026-12-22 21:22:35,984 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_git_sync_read_write_over_unsynced_content.yaml 
+2026-12-22 21:22:35,985 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collection.yaml 
+2026-12-22 21:22:35,985 INFO liquibase.changelog :: Reading resource: migrations/2026/20261109_sync_library_collections.yaml 
+2026-12-22 21:22:35,986 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_rename_data_app_name_columns.yaml 
+2026-12-22 21:22:35,986 INFO liquibase.changelog :: Reading resource: migrations/2026/20261110_workspace_idempotency_key.yaml 
+2026-12-22 21:22:35,987 INFO liquibase.changelog :: Reading resource: migrations/2026/20261111_sql_parsing_shadow_difference.yaml 
+2026-12-22 21:22:35,988 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_database_index.yaml 
+2026-12-22 21:22:35,989 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_data_permissions_covering_table_index.yaml 
+2026-12-22 21:22:35,989 INFO liquibase.changelog :: Reading resource: migrations/2026/20261112_metabase_table_published_index.yaml 
+2026-12-22 21:22:35,990 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_backfill_collection_permission_columns.yaml 
+2026-12-22 21:22:35,990 INFO liquibase.changelog :: Reading resource: migrations/2026/20261113_segment_test.yaml 
+2026-12-22 21:22:35,991 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_osi_ai_context_id.yaml 
+2026-12-22 21:22:35,992 INFO liquibase.changelog :: Reading resource: migrations/2026/20261114_user_settings_ids.yaml 
+2026-12-22 21:22:35,993 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_dashboardcard_series_position_unique.yaml 
+2026-12-22 21:22:35,994 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_data_test_now.yaml 
+2026-12-22 21:22:35,994 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_revoke_transforms_without_native.yaml 
+2026-12-22 21:22:35,995 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_transform_tag_name_unique.yaml 
+2026-12-22 21:22:35,995 INFO liquibase.changelog :: Reading resource: migrations/2026/20261116_upgrade_segment_definitions.yaml 
+2026-12-22 21:22:35,996 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_archived_directly_columns.yaml 
+2026-12-22 21:22:35,997 INFO liquibase.changelog :: Reading resource: migrations/2026/20261117_test_suite.yaml 
+2026-12-22 21:22:35,998 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_ai_usage_log_custom_expression_generate_source.yaml 
+2026-12-22 21:22:35,999 INFO liquibase.changelog :: Reading resource: migrations/2026/20261119_data_test_run_result.yaml 
+2026-12-22 21:22:36,000 INFO liquibase.changelog :: Reading resource: migrations/2026/20261120_segment_test_now.yaml 
+2026-12-22 21:22:36,000 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_collection_id_and_is_published.yaml 
+2026-12-22 21:22:36,001 INFO liquibase.changelog :: Reading resource: migrations/2026/20261122_drop_table_transform_id.yaml 
+2026-12-22 21:22:36,002 INFO liquibase.changelog :: Reading resource: migrations/2026/20261124_metabot_llm_and_tool_call.yaml 
+2026-12-22 21:22:36,004 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_rename_personal_collection_owner_key.yaml 
+2026-12-22 21:22:36,005 INFO liquibase.changelog :: Reading resource: migrations/2026/20261125_retire_authoritative_data_authority.yaml 
+2026-12-22 21:22:36,006 INFO liquibase.changelog :: Reading resource: migrations/2026/20261126_query_execution_metabot_link.yaml 
+2026-12-22 21:22:36,007 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_backfill_table_data_layer_from_visibility_type.yaml 
+2026-12-22 21:22:36,007 INFO liquibase.changelog :: Reading resource: migrations/2026/20261127_metabot_call_trace_id.yaml 
+2026-12-22 21:22:36,008 INFO liquibase.changelog :: Reading resource: migrations/2026/20261128_remote_sync_worktrees.yaml 
+2026-12-22 21:22:36,105 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_drop_table_visibility_type.yaml 
+2026-12-22 21:22:36,108 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_message_prompt_fingerprint.yaml 
+2026-12-22 21:22:36,109 INFO liquibase.changelog :: Reading resource: migrations/2026/20261129_metabot_prompt_snapshot.yaml 
+2026-12-22 21:22:36,110 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_action_test.yaml 
+2026-12-22 21:22:36,112 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_create_permission_preview_session.yaml 
+2026-12-22 21:22:36,113 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_stored_result_worktree.yaml 
+2026-12-22 21:22:36,114 INFO liquibase.changelog :: Reading resource: migrations/2026/20261130_test_fixture.yaml 
+2026-12-22 21:22:36,115 INFO liquibase.changelog :: Reading resource: migrations/2026/20261201_security_advisory_notification_deliveries.yaml 
+2026-12-22 21:22:36,115 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_ai_analytics_views_doctor_profile.yaml 
+2026-12-22 21:22:36,116 INFO liquibase.changelog :: Reading resource: migrations/2026/20261202_remote_sync_object.yaml 
+2026-12-22 21:22:36,117 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_created_at_no_on_update.yaml 
+2026-12-22 21:22:36,118 INFO liquibase.changelog :: Reading resource: migrations/2026/20261203_measure_test.yaml 
+2026-12-22 21:22:36,119 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_custom_viz_plugin_worktree.yaml 
+2026-12-22 21:22:36,121 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_segment_test_revisions_rollback.yaml 
+2026-12-22 21:22:36,122 INFO liquibase.changelog :: Reading resource: migrations/2026/20261204_usage_analytics_blank_stand_in_email.yaml 
+2026-12-22 21:22:36,122 INFO liquibase.changelog :: Reading resource: migrations/2026/20261205_usage_analytics_blank_recipient_external.yaml 
+2026-12-22 21:22:36,123 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_collection_remote_sync_indexes.yaml 
+2026-12-22 21:22:36,124 INFO liquibase.changelog :: Reading resource: migrations/2026/20261206_drop_unused_dependency_indexes.yaml 
+2026-12-22 21:22:36,124 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_add_metadata_sync_hashes.yaml 
+2026-12-22 21:22:36,126 INFO liquibase.changelog :: Reading resource: migrations/2026/20261207_worktree_field_view_single_select.yaml 
+2026-12-22 21:22:36,127 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_remote_sync_auto_import_off_over_unsynced_content.yaml 
+2026-12-22 21:22:36,127 INFO liquibase.changelog :: Reading resource: migrations/2026/20261208_rename_remote_sync_settings_to_git_sync.yaml 
+2026-12-22 21:22:36,128 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_add_report_card_curated_dimensions.yaml 
+2026-12-22 21:22:36,128 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_git_sync_mark_official_off_over_official_content.yaml 
+2026-12-22 21:22:36,129 INFO liquibase.changelog :: Reading resource: migrations/2026/20261210_metabot_llm_call_started_at_no_on_update.yaml 
+2026-12-22 21:22:36,129 INFO liquibase.changelog :: Reading resource: migrations/2026/20261211_convert_metric_dimensions_to_curated_dimensions.yaml 
+2026-12-22 21:22:36,130 INFO liquibase.changelog :: Reading resource: migrations/2026/20261212_collapsed_v66_checksums.yaml 
+2026-12-22 21:22:36,141 INFO liquibase :: Parsed changelog file 'liquibase.yaml' 
+2026-12-22 21:22:36,151 INFO liquibase.changelog :: Reading from "PUBLIC"."DATABASECHANGELOG" 
+2026-12-22 21:22:36,785 INFO app-db.liquibase :: No unrun migrations found. 
+2026-12-22 21:22:36,798 INFO app-db.setup :: Database Migrations Current ... ✅ 
+2026-12-22 21:22:36,880 INFO metabase.util :: [32mDatabase setup took 4.1 s[0m 
+2026-12-22 21:22:37,381 INFO secure-delegate.core :: Compiling Quartz secure delegate metabase.task.secure_delegate.SecureStdDelegate (running from source, no AOT) 
+2026-12-22 21:22:37,387 INFO classloader.impl :: Added URL file:/tmp/mb-quartz-secure-delegate14785114051668199598/ to classpath 
+2026-12-22 21:22:37,419 INFO classloader.impl :: Added URL file:/tmp/mb-quartz-delegate7693582938913391576/ to classpath 
+2026-12-22 21:22:37,432 INFO mq.quartz-affinity :: Compiled Quartz queue-affinity delegate metabase.mq.QueueAffinityStdDelegate 
+2026-12-22 21:22:37,480 INFO impl.StdSchedulerFactory :: Using default implementation for ThreadExecutor 
+2026-12-22 21:22:37,490 INFO core.SchedulerSignalerImpl :: Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl 
+2026-12-22 21:22:37,491 INFO core.QuartzScheduler :: Quartz Scheduler v.2.3.2 created. 
+2026-12-22 21:22:37,491 INFO jdbcjobstore.JobStoreTX :: Using db table-based data access locking (synchronization). 
+2026-12-22 21:22:37,492 INFO jdbcjobstore.JobStoreTX :: JobStoreTX initialized. 
+2026-12-22 21:22:37,492 INFO core.QuartzScheduler :: Scheduler meta-data: Quartz Scheduler (v2.3.2) 'MetabaseScheduler' with instanceId 'pani-malar-siba-HP-Laptop-15-fd0xxx1797954757482'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.impl.jdbcjobstore.JobStoreTX' - which supports persistence. and is clustered.
+ 
+2026-12-22 21:22:37,492 INFO impl.StdSchedulerFactory :: Quartz scheduler 'MetabaseScheduler' initialized from default resource file in Quartz package: 'quartz.properties' 
+2026-12-22 21:22:37,492 INFO impl.StdSchedulerFactory :: Quartz scheduler version: 2.3.2 
+2026-12-22 21:22:37,492 INFO core.QuartzScheduler :: Scheduler MetabaseScheduler_$_pani-malar-siba-HP-Laptop-15-fd0xxx1797954757482 paused. 
+2026-12-22 21:22:37,493 INFO core.QuartzScheduler :: JobFactory set to: metabase.task.job_factory$create$reify__91954@20cb5ad4 
+2026-12-22 21:22:37,495 INFO task.impl :: Task scheduler initialized into standby mode. 
+2026-12-22 21:22:37,555 INFO task.impl :: Initializing task [32mCancelOldTransformRuns[0m 📆 
+2026-12-22 21:22:37,556 INFO transforms.canceling :: Scheduling cancel transforms task. 
+2026-12-22 21:22:37,558 INFO task.impl :: Initializing task [32mTransformDagRunReaper[0m 📆 
+2026-12-22 21:22:37,559 INFO task.impl :: Initializing task [32mPersistPrune[0m 📆 
+2026-12-22 21:22:37,566 INFO task.impl :: Initializing task [32mManagePartitions[0m 📆 
+2026-12-22 21:22:37,581 INFO task.impl :: Initializing task [32mMetabotConversationTrimmer[0m 📆 
+2026-12-22 21:22:37,587 INFO task.impl :: Initializing task [32mSyncDatabases[0m 📆 
+2026-12-22 21:22:37,594 INFO task.sync-databases :: Updated default schedules for 0 databases 
+2026-12-22 21:22:37,594 INFO task.impl :: Initializing task [32mQueueReaper[0m 📆 
+2026-12-22 21:22:37,600 INFO task.impl :: Initializing task [32mTaskHistoryCleanup[0m 📆 
+2026-12-22 21:22:37,604 INFO task.impl :: Initializing task [32mTimeoutTransforms[0m 📆 
+2026-12-22 21:22:37,606 INFO transforms.timeout :: Scheduling timeout transforms task. 
+2026-12-22 21:22:37,607 INFO task.impl :: Initializing task [32mCollectOrphanedExplorationResults[0m 📆 
+2026-12-22 21:22:37,612 INFO task.impl :: Initializing task [32mSuggestedPromptsRefresh[0m 📆 
+2026-12-22 21:22:37,614 INFO task.impl :: Initializing task [32mSuggestedPromptsGenerator[0m 📆 
+2026-12-22 21:22:37,619 INFO task.impl :: Initializing task [32mCleanupExpiredOAuthTokens[0m 📆 
+2026-12-22 21:22:37,625 INFO task.impl :: Initializing task [32mTransformJobRunReaper[0m 📆 
+2026-12-22 21:22:37,627 INFO task.impl :: Initializing task [32mCheckForNewVersions[0m 📆 
+2026-12-22 21:22:37,633 INFO task.impl :: Initializing task [32mSendMeteringEvents[0m 📆 
+2026-12-22 21:22:37,641 INFO task.impl :: Initializing task [32mTaskRunHeartbeat[0m 📆 
+2026-12-22 21:22:37,648 INFO task.impl :: Initializing task [32mSearchIndexReindex[0m 📆 
+2026-12-22 21:22:37,655 INFO task.impl :: Initializing task [32mSendCreatorSentimentEmails[0m 📆 
+2026-12-22 21:22:37,660 INFO task.impl :: Initializing task [32mModelIndexValues[0m 📆 
+2026-12-22 21:22:37,682 INFO task.impl :: Initializing task [32mMcpQueryHandleGc[0m 📆 
+2026-12-22 21:22:37,691 INFO task.impl :: Initializing task [32mTransformJobRunHeartbeat[0m 📆 
+2026-12-22 21:22:37,692 INFO task.impl :: Initializing task [32mTruncateAuditTables[0m 📆 
+2026-12-22 21:22:37,697 INFO task.impl :: Initializing task [32mConversationTitleBackfill[0m 📆 
+2026-12-22 21:22:37,706 INFO task.conversation-title-backfill :: Skipping Metabot conversation title backfill because the AI provider is not configured. 
+2026-12-22 21:22:37,706 INFO task.impl :: Initializing task [32mSendPulses[0m 📆 
+2026-12-22 21:22:37,710 INFO task.impl :: Initializing task [32mPersistRefresh[0m 📆 
+2026-12-22 21:22:37,754 INFO driver.impl :: [33mInitializing driver :sql...[0m 
+2026-12-22 21:22:37,755 INFO driver.impl :: [33mInitializing driver :sql-jdbc...[0m 
+2026-12-22 21:22:37,755 INFO driver.impl :: [33mInitializing driver :sqlite...[0m 
+2026-12-22 21:22:37,773 INFO task.impl :: Initializing task [32mSendNotifications[0m 📆 
+2026-12-22 21:22:37,776 INFO task.impl :: Initializing task [32mRefreshSlackChannelsAndUsers[0m 📆 
+2026-12-22 21:22:37,781 INFO task.impl :: Initializing task [32mTransformDagRunHeartbeat[0m 📆 
+2026-12-22 21:22:37,782 INFO task.impl :: Initializing task [32mTransformRunHeartbeat[0m 📆 
+2026-12-22 21:22:37,782 INFO task.impl :: Initializing task [32mSendWarnPulseRemovalEmail[0m 📆 
+2026-12-22 21:22:37,785 INFO task.impl :: Initializing task [32mSearchIndexInit[0m 📆 
+2026-12-22 21:22:37,787 INFO task.impl :: Initializing task [32mCancelRuns[0m 📆 
+2026-12-22 21:22:37,788 INFO transforms.canceling :: Scheduling the cancelation background task. 
+2026-12-22 21:22:37,789 INFO task.impl :: Initializing task [32mSendAnonymousUsageStats[0m 📆 
+2026-12-22 21:22:37,792 INFO task.impl :: Initializing task [32mSessionCleanup[0m 📆 
+2026-12-22 21:22:37,796 INFO task.impl :: Initializing task [32mTruncateChangeLog[0m 📆 
+2026-12-22 21:22:37,801 INFO task.impl :: Initializing task [32mQuartzTracing[0m 📆 
+2026-12-22 21:22:37,803 INFO tracing.quartz :: Initializing Quartz tracing instrumentation 
+2026-12-22 21:22:37,804 INFO task.impl :: Initializing task [32mFlushMessageOutbox[0m 📆 
+2026-12-22 21:22:37,807 INFO task.impl :: Initializing task [32mRunTransform[0m 📆 
+2026-12-22 21:22:37,809 INFO transforms.schedule :: Initializing transform job execution jobs 
+2026-12-22 21:22:37,841 INFO task.impl :: Initializing task [32mUsageMetadataProcess[0m 📆 
+2026-12-22 21:22:37,847 INFO task.impl :: Initializing task [32mSaveReport[0m 📆 
+2026-12-22 21:22:37,850 INFO task.impl :: Initializing task [32mTransformRunReaper[0m 📆 
+2026-12-22 21:22:37,851 INFO task.impl :: Initializing task [32mTaskRunReaper[0m 📆 
+2026-12-22 21:22:37,852 INFO task.impl :: Initializing task [32mSendTransformFailureDigest[0m 📆 
+2026-12-22 21:22:37,856 INFO task.impl :: Initializing task [32mSendFollowUpEmails[0m 📆 
+2026-12-22 21:22:37,903 INFO core.core :: Looks like this is a new installation ... preparing setup wizard 
+2026-12-22 21:22:37,906 INFO core.core :: [32mPlease use the following URL to setup your Metabase installation:
+
+http://localhost:3000/setup/
+
+[0m 
+2026-12-22 21:22:37,947 INFO core.core :: Not installing EE audit app DB 
+2026-12-22 21:22:37,948 INFO notification.seed :: Seeding default notifications 
+2026-12-22 21:22:38,184 INFO notification.seed :: Seeded notifications: {:skip 8} 
+2026-12-22 21:22:38,200 INFO startup.core :: Running startup validation [32mmap-tile-server-allowed-networks[0m 
+2026-12-22 21:22:38,201 INFO startup.core :: Running startup validation [32mcheck-for-removed-env-vars[0m 
+2026-12-22 21:22:38,201 INFO startup.core :: Running startup validation [32mwarehouse-allowed-networks[0m 
+2026-12-22 21:22:38,202 INFO startup.core :: Running startup validation [32mallow-connection-parameters[0m 
+2026-12-22 21:22:38,203 INFO startup.core :: Running startup validation [32mgeojson-allowed-networks[0m 
+2026-12-22 21:22:38,204 INFO startup.core :: Running startup validation [32mllm-allowed-networks[0m 
+2026-12-22 21:22:38,204 INFO startup.core :: Running startup validation [32mhttp-channel-allowed-networks[0m 
+2026-12-22 21:22:38,204 INFO startup.core :: Running startup validation [32mMqBackendValidation[0m 
+2026-12-22 21:22:38,204 INFO startup.core :: Running startup validation [32moidc-allowed-networks[0m 
+2026-12-22 21:22:38,205 INFO startup.core :: Running setup logic [32mSearchIndexInit[0m ☑️ 
+2026-12-22 21:22:38,208 INFO startup.core :: Running setup logic [32mwarn-about-unknown-mcp-apps-cors-enabled-clients[0m ☑️ 
+2026-12-22 21:22:38,210 INFO startup.core :: Running setup logic [32mMqStart[0m ☑️ 
+2026-12-22 21:22:38,213 INFO mq.init :: Queue backend: :queue.backend/quartz 
+2026-12-22 21:22:38,222 INFO search.engine :: Search will be served by the :search.engine/appdb engine 
+2026-12-22 21:22:38,224 INFO search.core :: Initializing search indexes 
+2026-12-22 21:22:38,243 INFO jdbcjobstore.JobStoreTX :: ClusterManager: detected 1 failed or restarted instances. 
+2026-12-22 21:22:38,243 INFO jdbcjobstore.JobStoreTX :: ClusterManager: Scanning for instance "pani-malar-siba-HP-Laptop-15-fd0xxx1797953889387"'s failed in-progress jobs. 
+2026-12-22 21:22:38,252 INFO jdbcjobstore.JobStoreTX :: ClusterManager: ......Freed 1 acquired trigger(s). 
+2026-12-22 21:22:38,258 INFO core.QuartzScheduler :: Scheduler MetabaseScheduler_$_pani-malar-siba-HP-Laptop-15-fd0xxx1797954757482 started. 
+2026-12-22 21:22:38,260 INFO task.impl :: Task scheduler started 
+2026-12-22 21:22:38,289 INFO queue-listener.core :: Starting listener [32msearch-index-update[0m with 1 threads 🎧 
+2026-12-22 21:22:38,313 INFO core.core :: Metabase Initialization COMPLETE 
+2026-12-22 21:22:38,332 INFO core.core :: Metabase Initialization COMPLETE in 5.6 s (JVM uptime: 1.8 mins) 
+2026-12-22 21:22:38,478 INFO search.core :: Found existing search index, and using it. 
+2026-12-22 21:22:38,548 INFO task.refresh-slack-channel-user-cache :: Slack is not configured, not refreshing slack user/channel cache. {mb-quartz-job-type=RefreshCacheOnStartup}
+2026-12-22 21:22:38,548 INFO task.send :: Initializing SendNotification triggers {mb-quartz-job-type=InitNotificationTriggers}
+2026-12-22 21:22:38,548 INFO task.send-pulses :: Initializing SendPulse triggers for dashboard subscriptions {mb-quartz-job-type=InitSendPulseTriggers}
+2026-12-22 21:22:41,626 DEBUG middleware.log :: [32mGET /api/health 200 10ms (0 DB calls) App DB connections: 0/7 Jetty threads: 5/50 (2 idle, 0 queued) (48 total active threads) Queries in flight: 0 (0 queued) {:metabase-user-id nil}[0m 
+2026-12-22 21:22:47,712 INFO task.suggested-prompts-generator :: No suggested prompts found for metabotmetabotmetabot. Generating suggested prompts. {mb-quartz-job-type=SuggestedPromptsGenerator}
+2026-12-22 21:22:48,861 INFO metabot.example-question-generator :: Generating example questions natively {:table-count 1, :metric-count 2} {mb-quartz-job-type=SuggestedPromptsGenerator}
+2026-12-22 21:22:48,911 WARN metabot.example-question-generator :: Example question generation failed for one item: No LLM provider connection named "anthropic" is configured. 
+2026-12-22 21:22:48,918 WARN metabot.example-question-generator :: Example question generation failed for one item: No LLM provider connection named "anthropic" is configured. 
+2026-12-22 21:22:48,924 WARN metabot.example-question-generator :: Example question generation failed for one item: No LLM provider connection named "anthropic" is configured. 
+2026-12-22 21:22:48,929 ERROR task.suggested-prompts-generator :: Suggested prompts generation failed: No LLM provider connection named "anthropic" is configured. {mb-quartz-job-type=SuggestedPromptsGenerator}
+2026-12-22 21:23:00,963 INFO i18n.impl :: Reading available locales from locales.clj... 
+2026-12-22 21:23:00,997 DEBUG middleware.log :: [32mGET /api/session/properties 200 146ms (1 DB calls) App DB connections: 0/7 Jetty threads: 5/50 (2 idle, 0 queued) (49 total active threads) Queries in flight: 0 (0 queued) {:metabase-user-id nil}[0m 
